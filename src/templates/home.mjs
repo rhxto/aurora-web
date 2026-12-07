@@ -40,17 +40,12 @@ function gauge(item, i) {
 function plate(image, i, total) {
   const ratio = Math.min(1.6, Math.max(1.2, image.w / image.h));   // prints are cropped to a calm range of proportions
   return `<figure class="plate">
-  <span class="plate__ghost" aria-hidden="true" data-parallax="0.07"></span>
-  <div class="plate__print" data-reveal="clip" data-parallax="0.025">
-    <div class="plate__tilt" data-tilt data-tilt-max="5" data-tilt-glare>
+  <span class="plate__ghost" aria-hidden="true"></span>
+  <div class="plate__print" data-reveal>
+    <div class="plate__tilt">
       <div class="plate__photo" style="--ar:${ratio.toFixed(3)}">${img(image, { sizes: '(min-width: 900px) 46vw, 92vw' })}</div>
-      <div class="plate__strip" aria-hidden="true">
-        <span class="plate__tag">FIG. ${pad2(i + 1)}</span>
-        <span class="plate__count">${pad2(i + 1)}/${pad2(total)}</span>
-      </div>
     </div>
   </div>
-  <span class="plate__hud" aria-hidden="true" data-parallax="-0.035">${corners}</span>
 </figure>`;
 }
 
@@ -113,7 +108,7 @@ function waypoint(project, i, total, lift) {
           <span class="waypoint__halo" aria-hidden="true"><i class="waypoint__ping"></i></span>
           <span class="waypoint__float"><span class="waypoint__tilt" data-tilt data-tilt-max="14" data-tilt-holo>${img(project.patch, { sizes: '(min-width: 980px) 18rem, 58vw' })}<a class="waypoint__link" href="${url(project.href)}" tabindex="-1" aria-hidden="true" aria-label="${esc(project.cta)}"></a></span></span>
         </div>
-        <p class="waypoint__meta"><span class="label waypoint__index" data-scramble>${pad2(i + 1)} / ${pad2(total)}</span><span class="badge">${esc(project.badge)}</span></p>
+        <p class="waypoint__meta"><span class="label waypoint__index">${pad2(i + 1)} / ${pad2(total)}</span><span class="badge">${esc(project.badge)}</span></p>
         <h3 class="waypoint__name">${esc(project.name)}</h3>
         ${button({ href: project.href, label: project.cta })}
       </li>`;

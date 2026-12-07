@@ -33,7 +33,7 @@ const EPOCH_KEY = 'aurora:sky-t0';            // sessionStorage: the sky keeps e
 const SLOW_FRAME_MS = 20;                     // average frame time that counts as a slow window…
 const SAMPLE_FRAMES = 90;                     // …of this many frames; two slow windows in a row step quality down
 const WARMUP_FRAMES = 45;                     // ignored after start / a quality change (shader compile, page load)
-const CALM = 0.14;                            // aurora intensity (linear light) once past the first viewport
+const CALM = 0.07;                            // aurora intensity (linear light) once past the first viewport
 const CALM_OPACITY = Math.pow(CALM, 1 / 2.2); // the same dimming expressed as a CSS opacity (gamma space)
 const STILL_TIME = 424;                       // shader clock of the still frame / of a session's first frame
 const WARP_MS = 600;
@@ -415,6 +415,7 @@ const STAR_PAD = 40;         // off-screen margin so wrapping stars never pop in
 const BRIGHT_STARS = 11;
 const SPRITE = 48;           // bright-star sprite size in CSS px
 const WHITE = [1, 1, 1];
+const SHOOTING_STARS = false;   // simple version: nothing crosses the sky on its own
 const TAIL_SEGMENTS = 14;
 
 function createStars(host, palette) {
@@ -540,7 +541,7 @@ function createStars(host, palette) {
   function drawShooter(dt) {
     if (!shooter.active) {
       shooter.next -= dt;
-      if (shooter.next <= 0) { launchShooter(); shooter.next = rand(7, 16); }
+      if (SHOOTING_STARS && shooter.next <= 0) { launchShooter(); shooter.next = rand(7, 16); }
       return;
     }
     shooter.age += dt;
@@ -652,7 +653,10 @@ export default function init() {
   if (aurora) aurora.resize(QUALITY_SCALES[quality]);
 
   /** 1 at the top of the page, easing to 0 (calm) by the end of the first viewport. */
-  const vividTarget = () => 1 - smoothstep(core.viewport.h * 0.12, core.viewport.h, core.scroll.y);
+  // Simple version: the sky is a quiet backdrop — dimmer at the top (VIVID_MAX), slow, and it
+  // reacts to nothing but the scroll position (no pointer light, drift, bursts or warp).
+  const VIVID_MAX = 0.6;
+  const vividTarget = () => VIVID_MAX * (1 - smoothstep(core.viewport.h * 0.12, core.viewport.h, core.scroll.y));
   const glLive = () => !!aurora && aurora.ready;
 
   // The fold: bottom edge of the hero in page px (−1: no hero, the whole first viewport is vivid).
@@ -710,7 +714,7 @@ export default function init() {
 
   // ── per-frame update ──
   function update(dt) {
-    const { pointer, scroll, rocket, viewport } = core;
+    const { scroll } = core;
 
     if (warpStart >= 0) {
       const k = (performance.now() - warpStart) / WARP_MS;
@@ -719,25 +723,14 @@ export default function init() {
       if (k > 1 && state.warp === 0) warpStart = -1;
     }
 
-    const speed = clamp(Math.abs(scroll.velocity) / 4000);
-    state.time += dt * (1 + 9 * state.warp + 2 * speed);
+    state.time += dt * 0.35;
     state.vivid = damp(state.vivid, vividTarget(), 5, dt);
     state.fold = foldUv();
     state.climb = damp(state.climb, scroll.progress, 3, dt);
-    state.drift = damp(state.drift, pointer.active ? pointer.nx * 0.35 : 0, 1.5, dt);
+    state.drift = 0;
 
-    // Pointer light: a mouse keeps a soft glow while it is inside the window and flares when it
-    // moves; a finger only glows while it is touching/moving.
-    const touching = pointer.type === 'touch' ? pointer.down || core.time.now - pointer.lastMove < 1.2 : pointer.inside;
-    const energy = pointer.active && touching ? 0.45 + 0.55 * clamp(pointer.speed / 900) : 0;
-    state.pointerX = damp(state.pointerX, pointer.x / viewport.w, 6, dt);
-    state.pointerY = damp(state.pointerY, 1 - pointer.y / viewport.h, 6, dt);
-
-    state.rocketX = rocket.x / viewport.w;
-    state.rocketY = 1 - rocket.y / viewport.h;
-    state.rocketGlow = damp(state.rocketGlow, rocket.visible ? 0.55 + 0.45 * clamp(rocket.boost) : 0, 6, dt);
-    // the rocket flies at the pointer: do not light the same spot twice
-    state.pointerGlow = damp(state.pointerGlow, energy * (1 - 0.6 * state.rocketGlow), 4, dt);
+    state.pointerGlow = 0;
+    state.rocketGlow = 0;
 
     burstsLive = false;
     for (let b = 0; b < MAX_BURSTS; b++) {
@@ -748,11 +741,10 @@ export default function init() {
     }
 
     view.time = state.time;
-    view.parX = damp(view.parX, pointer.active ? pointer.nx : 0, 3, dt);
-    view.parY = damp(view.parY, pointer.active ? pointer.ny : 0, 3, dt);
+    view.parX = 0;
+    view.parY = 0;
     view.scrollY = scroll.y;
-    view.travel += state.warp * 2400 * dt;
-    view.streak = damp(view.streak, speed * 14 + state.warp * 150, 10, dt);
+    view.streak = 0;
   }
 
   function frame(dt) {
@@ -810,20 +802,6 @@ export default function init() {
       } else {
         renderStill();
       }
-    }),
-    core.on('navigate:start', () => { if (core.fx.enabled) warpStart = performance.now(); }),
-    // the page is still (or again) here: no warp left over from the exit
-    core.on('navigate:cancel', () => { warpStart = -1; state.warp = 0; view.streak = 0; }),
-    core.on('burst', (detail) => {
-      // { light: false } bursts are sparks only: they do not light up the sky
-      if (!core.fx.enabled || !detail || detail.light === false || !Number.isFinite(detail.x) || !Number.isFinite(detail.y)) return;
-      const o = burstSlot * 4;
-      burstSlot = (burstSlot + 1) % MAX_BURSTS;
-      state.bursts[o] = detail.x / core.viewport.w;
-      state.bursts[o + 1] = 1 - detail.y / core.viewport.h;
-      state.bursts[o + 2] = 0;
-      state.bursts[o + 3] = clamp(detail.power ?? 1, 0.2, 2);
-      burstsLive = true;
     }),
   ];
 

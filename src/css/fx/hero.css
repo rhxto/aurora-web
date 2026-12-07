@@ -83,7 +83,7 @@ html.hero-live .hero__cue:focus-visible { opacity: 1 !important; }
 
 /* ── ambient motion ─────────────────────────────────────────────────────── */
 
-html.fx-on .hero:not(.is-away) .hero__grain::after { animation: hero-grain 0.8s steps(1) infinite; }
+/* (film grain stays still in the simple version) */
 html.fx-on .hero:not(.is-away) .hero__cue-line::after { animation: hero-cue 2.4s var(--ease-in-out) infinite; }
 html.fx-on .hero.is-rec:not(.is-away) .hero__led { animation: hero-rec 1.4s steps(1) infinite; }
 

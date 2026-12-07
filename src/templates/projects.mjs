@@ -19,7 +19,7 @@ const medallion = (image, { sizes, eager = false, link = null }) => `<span class
  * "01 / 03 — 2024": position in the collection and the mission badge. The spaces around the
  * separator are real text, so the two parts are not read as one word ("01 / 032024").
  */
-const missionLabel = (i, total, badge) => `<p class="label feature__index" data-reveal><span data-scramble>${pad2(i + 1)} / ${pad2(total)}</span> <span class="label__sep" aria-hidden="true"></span> <span>${esc(badge)}</span></p>`;
+const missionLabel = (i, total, badge) => `<p class="label feature__index" data-reveal><span>${pad2(i + 1)} / ${pad2(total)}</span> <span class="label__sep" aria-hidden="true"></span> <span>${esc(badge)}</span></p>`;
 
 // ── /projects/ ─────────────────────────────────────────────────────────────
 
@@ -35,8 +35,6 @@ export function projectsIndex({ site, projects }) {
     const rtl = i % 2 === 1;
     return `    <article class="fleet__row${rtl ? ' fleet__row--rtl' : ''}" id="${esc(p.slug)}" data-fleet-row>
       <span class="fleet__drop" aria-hidden="true"></span>
-      <span class="fleet__glow" aria-hidden="true"><i class="fleet__spot"></i><i class="fleet__sweep"></i></span>
-      ${corners}
       <div class="fleet__card">
         <div class="fleet__text" data-reveal-group>
           <span class="fleet__num" aria-hidden="true">${pad2(i + 1)}</span>
@@ -47,9 +45,9 @@ export function projectsIndex({ site, projects }) {
           </div>
           <p class="fleet__cta" data-reveal>${button({ href: p.href, label: p.cta })}</p>
         </div>
-        <div class="fleet__patch" data-reveal="scale">${medallion(p.patch, { sizes: '(min-width: 900px) 22rem, 60vw', eager: i === 0, link: { href: p.href, label: sentence(p.name) } })}</div>
+        <div class="fleet__patch" data-reveal>${medallion(p.patch, { sizes: '(min-width: 900px) 22rem, 60vw', eager: i === 0, link: { href: p.href, label: sentence(p.name) } })}</div>
       </div>
-      <div class="fleet__lane" data-fleet-lane>
+      <div class="fleet__lane" data-fleet-lane data-reveal="${rtl ? 'right' : 'left'}" style="--reveal-distance:120px">
         <span class="fleet__rail" aria-hidden="true"></span>
         ${rocketImage(p.rocket, { point: rtl ? 'left' : 'right', cls: 'fleet__rocket' })}
       </div>
@@ -80,17 +78,15 @@ ${rows}
  * it is — unturned, on its own background — and the same render is the blueprint of the page.
  */
 function figure(project, section, i) {
-  const tag = `FIG. ${pad2(i + 1)}`;
   if (section.image.src !== project.rocket.src) {
-    return frame(section.image, { tag, sizes: '(min-width: 1100px) 32vw, 92vw' });
+    return frame(section.image, { sizes: '(min-width: 1100px) 32vw, 92vw' });
   }
-  return `<figure class="frame frame--panel frame--profile" data-reveal="clip" data-no-zoom>
+  return `<figure class="frame frame--panel frame--profile" data-reveal data-no-zoom>
   <div class="frame__box">
     <div class="frame__media">
       ${rocketImage({ ...project.rocket, alt: section.image.alt }, { point: 'right' })}
     </div>
   </div>
-  <figcaption class="frame__caption" aria-hidden="true"><span class="frame__tag">${tag}</span></figcaption>
 </figure>`;
 }
 
@@ -118,7 +114,7 @@ export function project({ site, projects }, index) {
 
   const specs = p.specs.map((s) => `<div class="specs__item" data-reveal="custom">
           <dt class="specs__label">${esc(s.label)}</dt>
-          <dd class="specs__value"><span data-scramble>${esc(s.value)}</span></dd>
+          <dd class="specs__value"><span>${esc(s.value)}</span></dd>
         </div>`).join('\n        ');
 
   // --from / --to place the section's zone on the small axis under its title (nose to the right,
@@ -157,13 +153,13 @@ export function project({ site, projects }, index) {
     <div class="project__body">
       <div class="overview overview--project">
         <div class="overview__text" data-reveal-group>
-          <p class="label overview__label" data-reveal><span data-scramble>${esc(p.badge)}</span></p>
+          <p class="label overview__label" data-reveal><span>${esc(p.badge)}</span></p>
           <h3 class="overview__title" data-reveal>OVERVIEW</h3>
           <div class="prose prose--lead" data-reveal>
             ${paragraphs(p.overview)}
           </div>
         </div>
-        <div class="overview__patch" data-reveal="scale">${medallion(p.patch, { sizes: '(min-width: 900px) 15rem, 50vw' })}</div>
+        <div class="overview__patch" data-reveal>${medallion(p.patch, { sizes: '(min-width: 900px) 15rem, 50vw' })}</div>
       </div>
       <dl class="specs" data-reveal-group>
         ${specs}

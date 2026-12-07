@@ -10,7 +10,7 @@ function current(href, pageUrl) {
 }
 
 export function header(site, page) {
-  const desktop = site.nav.map((item) => `<a class="site-nav__link" href="${url(item.href)}"${current(item.href, page.url)} data-magnetic="0.25">${esc(item.label)}</a>`).join('\n      ');
+  const desktop = site.nav.map((item) => `<a class="site-nav__link" href="${url(item.href)}"${current(item.href, page.url)}>${esc(item.label)}</a>`).join('\n      ');
   const mobile = site.nav.map((item, i) => `<li><a class="site-menu__link" href="${url(item.href)}"${current(item.href, page.url)}><span class="site-menu__idx" aria-hidden="true">${pad2(i + 1)}</span>${esc(item.label)}</a></li>`).join('\n        ');
 
   return `<header class="site-header" data-header>

@@ -9,14 +9,12 @@
 // With effects off the bodies rest in the composition lost.css gives them.
 
 import { core } from '../core.js';
-import { scramble } from './reveal.js';
 
 const { damp, qs, qsa } = core.utils;
 const root = document.documentElement;
 
 const PARALLAX = 46;        // px a body of depth 1 moves when the pointer reaches the viewport edge
 const DRIFT = 20;           // px amplitude of the idle drift at depth 1
-const SIGNAL_EVERY = 3.4;   // seconds between two scrambles of the label
 
 export default function init() {
   const stage = qs('[data-fx="lost"]');
@@ -34,14 +32,12 @@ export default function init() {
       x: 0, y: 0,                       // smoothed parallax offset
     };
   });
-  const signal = qs('[data-lost-signal]', stage);
-  let nextSignal = SIGNAL_EVERY;
   let t = 0;
 
   function frame(dt) {
     t += dt;
     const ptr = core.pointer;
-    const follow = core.env.fine && ptr.active && ptr.inside;
+    const follow = false;   // simple version: the scene drifts on its own, it does not chase the pointer
     for (const b of bodies) {
       b.x = damp(b.x, follow ? -ptr.nx * PARALLAX * b.depth : 0, 3, dt);
       b.y = damp(b.y, follow ? -ptr.ny * PARALLAX * 0.7 * b.depth : 0, 3, dt);
@@ -50,10 +46,6 @@ export default function init() {
       const y = b.y + Math.cos(a * 0.8) * DRIFT * 0.8 * b.depth;
       const angle = b.tumbles ? b.rest + ((t * 9) % 360) : b.rest + Math.sin(a * 0.9) * 7;
       b.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(2)}deg)`;
-    }
-    if (signal && (nextSignal -= dt) <= 0) {
-      nextSignal = SIGNAL_EVERY;
-      scramble(signal, { quick: true });
     }
   }
 

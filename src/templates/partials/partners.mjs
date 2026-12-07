@@ -75,11 +75,10 @@ function partner(item, tier, index) {
     : `<span class="decal__word">${esc(item.name.split(' – ')[0])}</span>`;
   const tag = item.href ? 'a' : 'div';
   const attrs = item.href ? ` href="${esc(item.href)}" target="_blank" rel="noopener" aria-label="${esc(item.name)}"` : '';
-  return `<li class="tier__item" data-reveal="custom">
+  return `<li class="tier__item" data-reveal>
       <${tag} class="partner${item.href ? '' : ' partner--static'}"${attrs}>
-        <span class="decal decal--${item.plate}" data-tilt data-tilt-max="7" data-tilt-glare>
+        <span class="decal decal--${item.plate}">
           <span class="decal__face">${face}</span>
-          ${corners}
         </span>
         <span class="partner__meta"${item.href ? ' aria-hidden="true"' : ''}>
           <span class="partner__idx" aria-hidden="true">${pad2(index)}</span>
@@ -90,28 +89,19 @@ function partner(item, tier, index) {
     </li>`;
 }
 
-/** One marker on the trajectory: a node and a tag such as "STAGE 02 / 04". */
-const marker = (label, total = '') => `<p class="tier__marker" aria-hidden="true"><span class="tier__node"></span><span class="tier__tag"><span class="tier__tag-text">${label}</span>${total}</span></p>`;
-
 export function partners(data) {
   const { tiers } = data;
   let index = 0;
   // Ids are prefixed: a bare tier id ("main") would collide with the page's <main id="main">.
   const stack = tiers.map((tier, i) => `<section class="tier tier--${esc(tier.id)}" id="tier-${esc(tier.id)}" aria-labelledby="tier-${esc(tier.id)}-title">
-  ${marker(`STAGE ${pad2(i + 1)}`, `<span class="tier__of"> / ${pad2(tiers.length)}</span>`)}
   ${stepTitle(tier.title, { id: `tier-${tier.id}-title` })}
-  <span class="tier__path" aria-hidden="true"></span>
   <ul class="tier__list container" data-reveal-group>
     ${tier.items.map((item) => partner(item, tier, ++index)).join('\n    ')}
   </ul>
 </section>`).join('\n');
 
-  // Decorative closing band: the short names once more, as a slow ticker in outlined type.
-  const names = tiers.flatMap((tier) => tier.items.map((item) => `<span class="pband__name">${esc(item.name.split(' – ')[0])}</span>`)).join('');
 
-  return `<div class="tiers" data-fx="partners">
+  return `<div class="tiers">
 ${stack}
-<div class="tiers__end">${marker('ALL STAGES GO')}</div>
-</div>
-<div class="pband" aria-hidden="true" data-marquee="46">${names}</div>`;
+</div>`;
 }

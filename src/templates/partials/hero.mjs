@@ -48,10 +48,10 @@ export function hero(home, site) {
     </div>
     <div class="hero__osd" aria-hidden="true">
       <span class="hero__outline"></span>
-      <span class="hero__mark hero__mark--tl"><span class="hero__tag">CAM 01</span></span>
-      <span class="hero__mark hero__mark--tr"><span class="hero__tag"><i class="hero__led"></i><span data-hero="state">STBY</span></span></span>
-      <span class="hero__mark hero__mark--bl"><span class="hero__tag" data-hero="timecode">00:00:00:00</span></span>
-      <span class="hero__mark hero__mark--br"><span class="hero__tag hero__tag--bar"><i data-hero="progress"></i></span></span>
+      <span class="hero__mark hero__mark--tl"></span>
+      <span class="hero__mark hero__mark--tr"></span>
+      <span class="hero__mark hero__mark--bl"></span>
+      <span class="hero__mark hero__mark--br"></span>
     </div>
     <div class="hero__inner container">
       <h1 class="hero__title" aria-label="${esc(site.name)}"><span class="hero__word hero__word--a" aria-hidden="true">${esc(h.titleA)}</span><span class="hero__word hero__word--b" aria-hidden="true">${esc(h.titleB)}</span></h1>

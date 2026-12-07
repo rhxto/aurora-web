@@ -23,12 +23,11 @@ export function subhero(site, hero, trail) {
 
   return `<section class="subhero">
   <div class="subhero__media">
-    ${img({ ...site.subpageHero, alt: '' }, { sizes: '100vw', eager: true, attrs: 'data-parallax="0.12"' })}
+    ${img({ ...site.subpageHero, alt: '' }, { sizes: '100vw', eager: true })}
   </div>
   <div class="subhero__inner container">
     <nav class="crumbs" aria-label="Breadcrumb"><ol>${crumbs}</ol></nav>
-    <h1 class="subhero__title" aria-label="${esc(label)}"><span class="subhero__pre" aria-hidden="true" data-split="chars">${esc(hero.pre)}</span> <span class="subhero__accent" aria-hidden="true" data-split="chars">${esc(hero.accent)}</span></h1>
+    <h1 class="subhero__title" aria-label="${esc(label)}"><span class="subhero__pre" aria-hidden="true">${esc(hero.pre)}</span> <span class="subhero__accent" aria-hidden="true">${esc(hero.accent)}</span></h1>
   </div>
-  ${corners}
 </section>`;
 }

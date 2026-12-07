@@ -54,7 +54,7 @@ export function notFound() {
     <span class="lost__digit" data-lost-float="0.55">4</span><span class="lost__digit lost__digit--zero" data-lost-float="1">0</span><span class="lost__digit" data-lost-float="0.75">4</span>
     ${DERELICT}
   </div>
-  <p class="label lost__label"><span data-scramble>ERROR 404</span><span class="label__sep" aria-hidden="true"></span><span class="lost__signal" aria-hidden="true"><i class="lost__led"></i><span data-lost-signal>SIGNAL LOST</span></span></p>
+  <p class="label lost__label"><span>ERROR 404</span><span class="label__sep" aria-hidden="true"></span><span class="lost__signal" aria-hidden="true"><i class="lost__led"></i><span data-lost-signal>SIGNAL LOST</span></span></p>
   <h1 class="lost__title"${split.label(title)}>${split.html(title)}</h1>
   <p class="lost__text">This page drifted out of range. Let’s get you back to the launch pad.</p>
   <p class="lost__cta">${button({ href: '/', label: 'BACK TO HOME' })}</p>

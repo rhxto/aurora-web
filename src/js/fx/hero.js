@@ -26,7 +26,6 @@
 // .hero.is-rec, .hero.is-away (off screen), .hero__title.is-awake (letters in motion).
 
 import { core } from '../core.js';
-import { scramble } from './reveal.js';
 
 const { clamp, lerp, damp, smoothstep, qs, qsa, cssVar, inView, ease } = core.utils;
 const root = document.documentElement;
@@ -269,12 +268,9 @@ export default function init() {
   function stepLetters(dt, t) {
     const { fs } = geo;
     const top = stageTop();
-    // The rocket is the source of the field; without one (module not loaded, effects just
-    // switched on) a mouse pointer is.
-    const rocket = core.rocket;
-    const pointer = core.pointer;
-    const src = rocket.visible ? rocket
-      : core.env.fine && pointer.active && pointer.inside && pointer.type !== 'touch' ? pointer : null;
+    // Simple version: the wordmark does not react to the pointer — the letters only move during
+    // the opening sequence. (The force field lives on in the full-effects version.)
+    const src = null;
     // A fast pass dents the title fully, a hovering rocket only gently; the field fades with the scroll.
     const speed = src && Number.isFinite(src.speed) ? src.speed : 0;
     const gain = src ? (0.55 + 0.45 * clamp(speed / 700)) * (1 - smoothstep(0.08, 0.5, p)) : 0;
@@ -477,27 +473,9 @@ export default function init() {
       if (l.want !== l.q) reshape(l);
       place(l);
     }
-    scramble(qs('.hero__kicker', hero), { wait: 0.72 });
-    scramble(qs('.hero__slogan', hero), { wait: 0.9 });
-    core.emit('boost', { power: 1, duration: 1.1 });
   }
 
   function stepIntro(t) {
-    const rocket = core.rocket;
-    const line = stageTop() + geo.horizon;
-    if (!intro.ignited && ((rocket.visible && rocket.y < line) || t > IGNITION_BY)) {
-      // ignition: the rocket punches through the horizon line
-      intro.ignited = true;
-      core.emit('burst', { x: rocket.visible ? rocket.x : geo.w / 2, y: line, power: 1, color: '--c-coral' });
-    }
-    if (!intro.separated && t > SEPARATION_AT) {
-      // the wordmark has locked in: a second, cooler pop where the rocket is now
-      intro.separated = true;
-      if (rocket.visible) {
-        core.emit('burst', { x: rocket.x, y: rocket.y, power: 0.55, color: '--c-sky' });
-        core.emit('boost', { power: 0.7, duration: 0.5 });
-      }
-    }
     if (t >= INTRO_S) endIntro();
   }
 

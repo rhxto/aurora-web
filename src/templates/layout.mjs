@@ -7,20 +7,16 @@ import { footer } from './partials/footer.mjs';
 
 /**
  * Runs before the stylesheet, so its classes are in place for the very first paint. Keep it in
- * step with src/js/core.js (FX_KEY and the default) and src/js/fx/transition.js (FLAG).
+ * step with src/js/core.js (FX_KEY and the default).
  *
  *   js           replaces no-js at once (no flash of the no-JS navigation while main.js loads)
- *   is-entering  the previous page left through the transition curtain: start covered. The flag
- *                is consumed here, so a page that never runs transition.js cannot leave it behind
  *   fx-boot      effects are going to run: content that animates in is not painted first in its
  *                final state (reveal.css). main.js removes the class once the effect modules have
  *                started; the timer removes it if they never do, so nothing stays hidden
  */
-const BOOT = `(function(r,w){var s=null,m=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches,n=0;`
-  + `try{s=localStorage.getItem('aurora:fx')}catch(e){}`
-  + `try{if(sessionStorage.getItem('aurora:nav')){sessionStorage.removeItem('aurora:nav');n=1}}catch(e){}`
+const BOOT = `(function(r,w){var m=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;`
   + `r.className=r.className.replace('no-js','js');`
-  + `if(s===null?!m:s==='1'){r.classList.add('fx-boot');if(n)r.classList.add('is-entering');`
+  + `if(!m){r.classList.add('fx-boot');`
   + `setTimeout(function(){r.classList.remove('fx-boot')},2500)}})(document.documentElement,window)`;
 
 /** <link rel="preload"> for a first-paint image the preload scanner cannot see (a <video poster>). */
@@ -107,7 +103,6 @@ export function layout(site, page) {
 ${page.main}
   </main>
   ${footer(site)}
-  <div id="fx-hud"></div>
   <div id="fx-overlay" aria-hidden="true"></div>
   <script type="module" src="${script('main.js')}" onerror="document.documentElement.className='no-js'"></script>
   <script nomodule>document.documentElement.className='no-js'</script>

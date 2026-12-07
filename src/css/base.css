@@ -192,7 +192,7 @@ h1, h2, h3, h4 {
 /* --hud-bar-h: height of the HUD status bar docked to the bottom of the viewport (fx/hud); fixed
    or sticky page UI stays above it (docs/ARCHITECTURE.md §8). */
 :root {
-  --hud-bar-h: 30px;
+  --hud-bar-h: 0px;   /* no status bar in the simple version */
   --gutter-token: var(--gutter);
 }
 /* The page is laid out edge to edge (viewport-fit=cover): on a phone held sideways the gutter

@@ -1,0 +1,28 @@
+/* Simple version — loaded last (build.mjs). The full-effects version lives in the git tag
+   `full-effects-v1`; this file holds the few overrides that quiet the design down without
+   rewriting the component stylesheets. */
+
+/* ── Reading progress (main.js initProgress): replaces the altimeter ────── */
+.progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-hud);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--c-coral);
+  transform: scaleY(0);
+  transform-origin: 0 0;
+}
+html.menu-open .progress { display: none; }
+@media print { .progress { display: none; } }
+
+/* ── Contact: one calm panel, no scope beside it ────────────────────────── */
+.comm__deck { display: block; }
+.comm__console { max-width: 72ch; }

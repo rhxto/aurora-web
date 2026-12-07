@@ -121,6 +121,7 @@ function buildCss(base) {
     ...['tokens.css', 'fonts.css', 'base.css', 'pages.css'].map((f) => path.join(css, f)).filter(exists),
     ...list(path.join(css, 'components'), '.css'),
     ...list(path.join(css, 'fx'), '.css'),
+    path.join(css, 'simple.css'),   // simple version: overrides that quiet the design down, last in the cascade
   ];
   const out = stripCss(files.map(read).join('\n'));
   // Root-absolute url(/…) references (fonts, images) must follow the --base prefix too.

@@ -118,7 +118,9 @@ const env = {
 };
 
 function storedFx() {
-  try { const v = localStorage.getItem(FX_KEY); return v === null ? null : v === '1'; } catch { return null; }
+  // Simple version: there is no on/off switch on the page any more, so a choice stored by the
+  // full-effects version is ignored — motion follows the system's reduced-motion setting alone.
+  return null;
 }
 
 // ── event bus ──────────────────────────────────────────────────────────────

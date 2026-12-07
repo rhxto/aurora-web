@@ -199,6 +199,6 @@ function initScopes() {
 }
 
 export default function init() {
-  const disposers = [initRail(), initScopes()].filter(Boolean);
+  const disposers = [initRail()].filter(Boolean);   // simple version: no crosshair over the plots (initScopes)
   return { destroy() { for (const dispose of disposers) dispose(); } };
 }

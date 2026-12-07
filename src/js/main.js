@@ -157,9 +157,23 @@ async function loadFx() {
   });
 }
 
+/** Reading progress: a hairline on the right edge of the viewport that fills as the page scrolls. */
+function initProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  const fill = bar.appendChild(document.createElement('i'));
+  document.body.append(bar);
+  const update = () => { fill.style.transform = `scaleY(${(core.scroll.progress || 0).toFixed(4)})`; };
+  core.on('scroll', update);
+  core.on('resize', update);
+  update();
+}
+
 initHeader();
 initMenu();
 initCarousels();
+initProgress();
 // html.fx-boot (inline head snippet) kept animated content unpainted until now: every module has
 // taken over its own initial states in this same task, so the hand-over is never visible.
 loadFx().finally(() => {

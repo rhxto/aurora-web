@@ -47,7 +47,6 @@ function blip({ id, label, bearing, range }) {
 
 function transmission(p, i, total) {
   return `<div class="comm__tx">
-          <p class="comm__tx-head" aria-hidden="true"><span class="comm__tx-idx">${pad2(i + 1)}</span><span class="comm__tx-rule"></span><span class="comm__tx-state">RECEIVED ${pad2(i + 1)}/${pad2(total)}</span></p>
           <p class="comm__tx-body">${p.html}</p>
         </div>`;
 }
@@ -57,28 +56,16 @@ export function comm(contact, site) {
   const total = contact.paragraphs.length;
   return `<section class="comm container" data-fx="comm">
   <header class="comm__head" data-reveal-group>
-    <p class="label comm__kicker" data-reveal aria-hidden="true"><i class="comm__led"></i><span data-scramble>COMM LINK</span><span class="label__sep"></span><span>CHANNEL OPEN</span></p>
     <h2 class="comm__title"${split.label(contact.title)}>${split.html(contact.title)}</h2>
     <p class="comm__subtitle" data-reveal>${esc(contact.subtitle)}</p>
   </header>
 
   <div class="comm__deck">
     <div class="comm__console" data-reveal>
-      <p class="comm__bar" aria-hidden="true"><span><i class="comm__led"></i>MISSION CONTROL</span><span>RX ${pad2(total)} TRANSMISSIONS</span></p>
       <p class="comm__lead">${esc(contact.lead)}</p>
       <div class="prose comm__log">
         ${contact.paragraphs.map((p, i) => transmission(p, i, total)).join('\n        ')}
       </div>
-      ${corners}
-    </div>
-
-    <div class="comm__scope" aria-hidden="true" data-reveal="fade">
-      <div class="comm__screen">
-        ${dish()}
-        ${CONTACTS.map(blip).join('\n        ')}
-        <span class="comm__deg comm__deg--n">000</span><span class="comm__deg comm__deg--e">090</span><span class="comm__deg comm__deg--s">180</span><span class="comm__deg comm__deg--w">270</span>
-      </div>
-      <p class="comm__readout"><span>SIG <b data-comm-out="sig">––</b></span><span>BRG <b data-comm-out="brg">–––</b></span><span>LINK <b data-comm-out="link">STANDBY</b></span></p>
     </div>
   </div>
 
@@ -87,7 +74,6 @@ export function comm(contact, site) {
       <span class="label comm__mail-label">${esc(contact.emailLabel)}</span>
       <a class="comm__email" href="mailto:${esc(site.email)}" data-comm-channel="mail"><span class="comm__email-text">${esc(user)}@<wbr>${esc(domain)}</span></a>
     </p>
-    <div class="comm__wave" aria-hidden="true"></div>
     <div class="comm__actions">
       <button class="btn comm__copy" type="button" data-comm-copy data-copy-text="${esc(site.email)}" hidden><span class="btn__label" data-comm-copy-label>COPY ADDRESS</span>${COPY_ICON}</button>
       <ul class="comm__social">

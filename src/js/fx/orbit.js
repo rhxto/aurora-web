@@ -480,25 +480,17 @@ export default function init() {
       deploy = Math.min(1, deploy + dt / DEPLOY_S);
       if (deploy >= 1) { deploying = false; root.classList.add('is-deployed'); }
     }
-    flow = damp(flow, selected ? 0 : 1, selected ? 6 : 2.2, dt);
-    for (const ring of rings) ring.spin += ring.omega * flow * dt;
-    bezel.spin -= 0.05 * flow * dt;
+    // Simple version: the map holds still — no revolution, no lean toward the pointer, no idle
+    // signal pulses. Only the selection (hover / focus) animates.
+    flow = 0;
     // Lean toward the pointer (a slow sway on touch screens); held still while a satellite is
     // selected so it does not slide out from under the pointer.
-    if (!selected) {
-      const p = core.pointer;
-      const steer = core.env.fine && p.active;
-      const tp = steer ? -p.ny * LEAN.pitch * DEG : Math.sin(now * 0.31) * 3 * DEG;
-      const ty = steer ? p.nx * LEAN.yaw * DEG : Math.sin(now * 0.23) * 6 * DEG;
-      pitch = damp(pitch, tp, 2.4, dt);
-      yaw = damp(yaw, ty, 2.4, dt);
-    }
     if (selected && link < 1) link = Math.min(1, link + dt / LINK_S);
     // signal pulses: at random while idle, a steady downlink from the selected satellite
     pulseIn -= dt;
     for (const p of pulses) {
       if (p.t < 1) p.t = Math.min(1, p.t + dt / PULSE_S);
-      else if (pulseIn <= 0 && deploy >= 1) {
+      else if (selected && pulseIn <= 0 && deploy >= 1) {
         pulseIn = selected ? 0.45 : 0.7 + Math.random() * 1.6;
         p.sat = selected || sats[Math.floor(Math.random() * sats.length)];
         p.out = !selected && Math.random() < 0.5;

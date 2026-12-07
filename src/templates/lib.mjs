@@ -84,7 +84,7 @@ export const paragraphs = (list) => list.map((p) => `<p>${esc(p)}</p>`).join('\n
  */
 export const split = {
   label: (text) => ` aria-label="${esc(sentence(text))}"`,
-  html: (text) => `<span aria-hidden="true" data-split="chars">${esc(text)}</span>`,
+  html: (text) => `<span aria-hidden="true">${esc(text)}</span>`,
 };
 
 // ── icons ──────────────────────────────────────────────────────────────────
@@ -127,12 +127,11 @@ export function frame(image, { tag = '', sizes = '(min-width: 900px) 46vw, 92vw'
   // Photos are cropped to a calm range of proportions; panels never crop their content.
   const ar = panel ? ratio : Math.min(1.6, Math.max(0.8, ratio));
   const shape = ratio < 0.95 ? ' frame--tall' : ratio > 2.2 ? ' frame--wide' : '';
-  return `<figure class="frame ${panel ? 'frame--panel' : 'frame--photo'}${shape}" data-reveal="clip">
+  return `<figure class="frame ${panel ? 'frame--panel' : 'frame--photo'}${shape}" data-reveal>
   <div class="frame__box">
-    <div class="frame__media" style="--ar:${ar.toFixed(3)}" data-tilt data-tilt-max="${panel ? 4 : 6}" data-tilt-glare>
+    <div class="frame__media" style="--ar:${ar.toFixed(3)}">
       ${img(image, { sizes })}
     </div>
-    ${panel ? '' : corners}
   </div>
   ${tag ? `<figcaption class="frame__caption" aria-hidden="true"><span class="frame__tag">${esc(tag)}</span></figcaption>` : ''}
 </figure>`;
@@ -142,7 +141,7 @@ export function frame(image, { tag = '', sizes = '(min-width: 900px) 46vw, 92vw'
 /** Coral outlined pill button with an arrow and a fill sweep on hover. */
 export function button({ href, label, external = false }) {
   const target = external ? ' target="_blank" rel="noopener"' : '';
-  return `<a class="btn" href="${esc(url(href))}"${target} data-magnetic><span class="btn__label">${esc(label)}</span>${icon(external ? 'external' : 'arrow')}</a>`;
+  return `<a class="btn" href="${esc(url(href))}"${target}><span class="btn__label">${esc(label)}</span>${icon(external ? 'external' : 'arrow')}</a>`;
 }
 
 /** The site's signature heading: a title flanked by the stepped red lines (styles in base.css). */
@@ -151,7 +150,7 @@ export function stepTitle(text, { id = '' } = {}) {
 }
 
 /** Small mono label such as "01 / 05" that decodes on reveal. */
-export const indexLabel = (i, total, extra = '') => `<p class="label feature__index" data-reveal><span data-scramble>${pad2(i + 1)} / ${pad2(total)}</span>${extra ? `<span class="label__sep" aria-hidden="true"></span><span>${esc(extra)}</span>` : ''}</p>`;
+export const indexLabel = (i, total, extra = '') => `<p class="label feature__index" data-reveal><span>${pad2(i + 1)} / ${pad2(total)}</span>${extra ? `<span class="label__sep" aria-hidden="true"></span><span>${esc(extra)}</span>` : ''}</p>`;
 
 /**
  * Text + media row; rows alternate sides (`flip`). `media` is ready-made HTML (usually frame()).

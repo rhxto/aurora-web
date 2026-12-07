@@ -22,7 +22,7 @@ function figure(image, tag) {
 }
 
 /** "01 / 09 — AERO" plus the department's position on the orbital map. */
-const address = (index, total, text) => `<p class="label feature__index dept-address" data-reveal><span data-scramble>${pad2(index + 1)} / ${pad2(total)}</span><span class="label__sep" aria-hidden="true"></span><span>${esc(text)}</span>${orbitGlyph(index, total)}</p>`;
+const address = (index, total, text) => `<p class="label feature__index dept-address" data-reveal><span>${pad2(index + 1)} / ${pad2(total)}</span><span class="label__sep" aria-hidden="true"></span><span>${esc(text)}</span>${orbitGlyph(index, total)}</p>`;
 
 export function departmentsIndex({ site, departments }) {
   const label = navLabel(site, '/departments/');
@@ -33,7 +33,7 @@ export function departmentsIndex({ site, departments }) {
     label: address(i, all.length, d.short),
     body: paragraphs(d.overview),
     cta: button({ href: d.href, label: d.cta }),
-    media: figure(d.indexImage, `FIG. ${pad2(i + 1)}`),
+    media: figure(d.indexImage),
     flip: i % 2 === 1,
     cls: 'dept-row',
   })).join('\n');
@@ -75,7 +75,7 @@ export function department({ site, departments }, index) {
     title: s.title,
     label: indexLabel(i, total),
     body: body(s),
-    media: figure(s.image, `FIG. ${pad2(i + 1)}`),
+    media: figure(s.image),
     flip: i % 2 === 1,
     cls: s.text.length || s.list ? 'dept-section' : 'dept-section dept-section--plate',
   })).join('\n');
@@ -95,7 +95,7 @@ export function department({ site, departments }, index) {
   <div class="dept-lead container">
     <div class="dept-lead__aside" data-reveal-group>
       ${address(index, all, 'DEPARTMENT')}
-      <p class="dept-lead__code" style="--n:${d.short.length}" aria-hidden="true" data-reveal="clip"><span>${esc(d.short)}</span></p>
+      <p class="dept-lead__code" style="--n:${d.short.length}" aria-hidden="true" data-reveal><span>${esc(d.short)}</span></p>
       <nav class="toc" aria-label="On this page" data-reveal>
         <ol>
           ${toc}
