@@ -1,8 +1,8 @@
 # Aurora Rocketry — site architecture & contracts
 
 > **Simple version (branch `simple`)** — this document describes the full-effects site (git tag
-> `full-effects-v1`). On this branch the modules `rocket`, `hud`, `egg`, `transition`, `partners` and
-> `projects` are gone, the `[data-scramble]`, `[data-split]`, `[data-magnetic]`, `[data-parallax]` and
+> `full-effects-v1`). On this branch the modules `rocket`, `hud`, `transition`, `partners` and
+> `projects` are gone (`egg` is kept in a sober cut: no fireworks, light rumble), the `[data-scramble]`, `[data-split]`, `[data-magnetic]`, `[data-parallax]` and
 > `[data-marquee]` hooks are no longer used in the templates, and there is no effects switch: motion
 > follows `prefers-reduced-motion` only. See "Two versions" in the README.
 

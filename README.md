@@ -14,8 +14,8 @@ modules) as it is. Node 18 or newer is all you need.
 
 | Version | Where | What it is |
 | --- | --- | --- |
-| **Simple** (current) | branch `simple` | Calm design: static orbital map, quiet aurora, one fade-in for everything, no cursor rocket / status bar / page curtain / decode text. |
-| **Full effects** | tag `full-effects-v1` (branch `main` until `simple` is merged) | Everything: cursor rocket, telemetry HUD, launch easter egg, page transitions, radar on the contact page, partner trajectory, roll-out lanes. |
+| **Simple** (current) | branch `simple` | Calm design: static orbital map, quiet aurora, one fade-in for everything, no cursor rocket / status bar / page curtain / decode text. The hidden launch sequence is kept in a sober cut (type `launch`). |
+| **Full effects** | tag `full-effects-v1` (branch `main` until `simple` is merged) | Everything: cursor rocket, telemetry HUD, launch easter egg with fireworks, page transitions, radar on the contact page, partner trajectory, roll-out lanes. |
 
 To bring one feature back, restore its files from the tag and re-add its hook in the template, e.g. the cursor rocket:
 
@@ -25,7 +25,7 @@ git checkout full-effects-v1 -- src/js/fx/rocket.js src/css/fx/rocket.css
 
 `git diff full-effects-v1 simple --stat` lists everything that changed. Overrides that only quiet
 the styling down are in `src/css/simple.css`. `docs/ARCHITECTURE.md` still describes the full
-version: the modules `rocket`, `hud`, `egg`, `transition`, `partners` and `projects` it mentions
+version: the modules `rocket`, `hud`, `transition`, `partners` and `projects` it mentions
 exist only in the tag.
 
 ## Build, develop, preview
