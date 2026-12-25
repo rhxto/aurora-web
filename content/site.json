@@ -81,12 +81,12 @@
           "href": "/departments/"
         },
         "image": {
-          "key": "photos/team-laptops-outdoor",
+          "key": "photos/static-test-crowd",
           "alt": "",
-          "src": "/img/photos/team-laptops-outdoor.webp",
+          "src": "/img/photos/static-test-crowd.webp",
           "w": 1600,
-          "h": 1200,
-          "src800": "/img/photos/team-laptops-outdoor-800.webp"
+          "h": 1066,
+          "src800": "/img/photos/static-test-crowd-800.webp"
         }
       },
       {
@@ -100,12 +100,12 @@
           "href": "/projects/"
         },
         "image": {
-          "key": "photos/breadboard-prototype",
+          "key": "photos/fred-liftoff",
           "alt": "",
-          "src": "/img/photos/breadboard-prototype.webp",
+          "src": "/img/photos/fred-liftoff.webp",
           "w": 1600,
-          "h": 1067,
-          "src800": "/img/photos/breadboard-prototype-800.webp"
+          "h": 1066,
+          "src800": "/img/photos/fred-liftoff-800.webp"
         }
       }
     ],
@@ -113,67 +113,186 @@
     "galleryTitle": "GALLERY",
     "gallery": [
       {
-        "src": "/img/gallery/team-01.webp",
-        "w": 1600,
-        "h": 1067,
         "alt": "",
-        "src800": "/img/gallery/team-01-800.webp"
+        "src": "/img/photos/fred-liftoff.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/fred-liftoff-800.webp"
       },
       {
-        "src": "/img/gallery/team-02.webp",
-        "w": 1600,
-        "h": 1067,
         "alt": "",
-        "src800": "/img/gallery/team-02-800.webp"
+        "src": "/img/photos/static-test-crowd.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/static-test-crowd-800.webp"
       },
       {
-        "src": "/img/gallery/team-03.webp",
-        "w": 1600,
-        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-03-800.webp"
+        "src": "/img/photos/fred-team-rocket.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/fred-team-rocket-800.webp"
       },
       {
-        "src": "/img/gallery/team-04.webp",
-        "w": 1600,
-        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-04-800.webp"
+        "src": "/img/photos/fred-recovered-team.webp",
+        "w": 1066,
+        "h": 1600,
+        "src800": "/img/photos/fred-recovered-team-800.webp"
       },
       {
-        "src": "/img/gallery/team-05.webp",
-        "w": 1600,
-        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-05-800.webp"
+        "src": "/img/photos/fred-ignition.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/fred-ignition-800.webp"
       },
       {
-        "src": "/img/gallery/team-06.webp",
-        "w": 1600,
-        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-06-800.webp"
+        "src": "/img/photos/fred-descent.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/fred-descent-800.webp"
       },
       {
-        "src": "/img/gallery/team-07.webp",
-        "w": 1600,
-        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-07-800.webp"
+        "src": "/img/photos/fred-success.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/fred-success-800.webp"
       },
       {
-        "src": "/img/gallery/team-08.webp",
+        "alt": "",
+        "src": "/img/photos/fred-field-team.webp",
+        "w": 1600,
+        "h": 1201,
+        "src800": "/img/photos/fred-field-team-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/fred-on-rail-team.webp",
+        "w": 1600,
+        "h": 1201,
+        "src800": "/img/photos/fred-on-rail-team-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/fred-rail-install.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/fred-rail-install-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/fred-ebay-showcase.webp",
         "w": 1200,
         "h": 1600,
-        "alt": "",
-        "src800": "/img/gallery/team-08-800.webp"
+        "src800": "/img/photos/fred-ebay-showcase-800.webp"
       },
       {
-        "src": "/img/gallery/team-09.webp",
-        "w": 1600,
-        "h": 1067,
         "alt": "",
-        "src800": "/img/gallery/team-09-800.webp"
+        "src": "/img/photos/fred-rail-closeup.webp",
+        "w": 1200,
+        "h": 1600,
+        "src800": "/img/photos/fred-rail-closeup-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/fred-assembly-field.webp",
+        "w": 1600,
+        "h": 1200,
+        "src800": "/img/photos/fred-assembly-field-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/fred-software-checks.webp",
+        "w": 1600,
+        "h": 1201,
+        "src800": "/img/photos/fred-software-checks-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/fred-launch-control.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/fred-launch-control-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/prelaunch-briefing.webp",
+        "w": 1600,
+        "h": 1148,
+        "src800": "/img/photos/prelaunch-briefing-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/checklist-lead.webp",
+        "w": 1201,
+        "h": 1600,
+        "src800": "/img/photos/checklist-lead-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/avionics-board-team.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/avionics-board-team-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/avionics-first-tests.webp",
+        "w": 1600,
+        "h": 900,
+        "src800": "/img/photos/avionics-first-tests-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/fred-electronics-table.webp",
+        "w": 1200,
+        "h": 1600,
+        "src800": "/img/photos/fred-electronics-table-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/parachute-sewing.webp",
+        "w": 1600,
+        "h": 1200,
+        "src800": "/img/photos/parachute-sewing-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/parachute-packed.webp",
+        "w": 1600,
+        "h": 1066,
+        "src800": "/img/photos/parachute-packed-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/parachute-assembly.webp",
+        "w": 1600,
+        "h": 1200,
+        "src800": "/img/photos/parachute-assembly-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/ejection-test-setup.webp",
+        "w": 1600,
+        "h": 1200,
+        "src800": "/img/photos/ejection-test-setup-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/general-meeting-hall.webp",
+        "w": 1600,
+        "h": 1200,
+        "src800": "/img/photos/general-meeting-hall-800.webp"
+      },
+      {
+        "alt": "",
+        "src": "/img/photos/seminar-talk.webp",
+        "w": 1200,
+        "h": 1600,
+        "src800": "/img/photos/seminar-talk-800.webp"
       },
       {
         "src": "/img/gallery/team-10.webp",
@@ -183,13 +302,6 @@
         "src800": "/img/gallery/team-10-800.webp"
       },
       {
-        "src": "/img/gallery/team-11.webp",
-        "w": 1600,
-        "h": 1066,
-        "alt": "",
-        "src800": "/img/gallery/team-11-800.webp"
-      },
-      {
         "src": "/img/gallery/team-12.webp",
         "w": 1600,
         "h": 1066,
@@ -197,74 +309,25 @@
         "src800": "/img/gallery/team-12-800.webp"
       },
       {
-        "src": "/img/gallery/team-13.webp",
+        "src": "/img/gallery/team-07.webp",
         "w": 1600,
-        "h": 900,
+        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-13-800.webp"
+        "src800": "/img/gallery/team-07-800.webp"
       },
       {
-        "src": "/img/gallery/team-14.webp",
+        "src": "/img/gallery/team-06.webp",
         "w": 1600,
-        "h": 1200,
+        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-14-800.webp"
+        "src800": "/img/gallery/team-06-800.webp"
       },
       {
-        "src": "/img/gallery/team-15.webp",
-        "w": 1179,
-        "h": 1078,
-        "alt": "",
-        "src800": "/img/gallery/team-15-800.webp"
-      },
-      {
-        "src": "/img/gallery/team-16.webp",
+        "src": "/img/gallery/team-05.webp",
         "w": 1600,
-        "h": 1201,
+        "h": 1280,
         "alt": "",
-        "src800": "/img/gallery/team-16-800.webp"
-      },
-      {
-        "src": "/img/gallery/team-17.webp",
-        "w": 1600,
-        "h": 1201,
-        "alt": "",
-        "src800": "/img/gallery/team-17-800.webp"
-      },
-      {
-        "src": "/img/gallery/team-18.webp",
-        "w": 1600,
-        "h": 1201,
-        "alt": "",
-        "src800": "/img/gallery/team-18-800.webp"
-      },
-      {
-        "src": "/img/gallery/team-19.webp",
-        "w": 1600,
-        "h": 1201,
-        "alt": "",
-        "src800": "/img/gallery/team-19-800.webp"
-      },
-      {
-        "src": "/img/gallery/team-20.webp",
-        "w": 1600,
-        "h": 1201,
-        "alt": "",
-        "src800": "/img/gallery/team-20-800.webp"
-      },
-      {
-        "src": "/img/gallery/team-21.webp",
-        "w": 1600,
-        "h": 1201,
-        "alt": "",
-        "src800": "/img/gallery/team-21-800.webp"
-      },
-      {
-        "src": "/img/gallery/team-22.webp",
-        "w": 1600,
-        "h": 1201,
-        "alt": "",
-        "src800": "/img/gallery/team-22-800.webp"
+        "src800": "/img/gallery/team-05-800.webp"
       },
       {
         "src": "/img/gallery/team-23.webp",
@@ -295,13 +358,6 @@
         "src800": "/img/gallery/team-26-800.webp"
       },
       {
-        "src": "/img/gallery/team-27.webp",
-        "w": 1600,
-        "h": 1200,
-        "alt": "",
-        "src800": "/img/gallery/team-27-800.webp"
-      },
-      {
         "src": "/img/gallery/team-28.webp",
         "w": 1600,
         "h": 1201,
@@ -321,6 +377,48 @@
         "h": 928,
         "alt": "",
         "src800": "/img/gallery/team-30-800.webp"
+      },
+      {
+        "src": "/img/gallery/team-02.webp",
+        "w": 1600,
+        "h": 1067,
+        "alt": "",
+        "src800": "/img/gallery/team-02-800.webp"
+      },
+      {
+        "src": "/img/gallery/team-13.webp",
+        "w": 1600,
+        "h": 900,
+        "alt": "",
+        "src800": "/img/gallery/team-13-800.webp"
+      },
+      {
+        "src": "/img/gallery/team-18.webp",
+        "w": 1600,
+        "h": 1201,
+        "alt": "",
+        "src800": "/img/gallery/team-18-800.webp"
+      },
+      {
+        "src": "/img/gallery/team-19.webp",
+        "w": 1600,
+        "h": 1201,
+        "alt": "",
+        "src800": "/img/gallery/team-19-800.webp"
+      },
+      {
+        "src": "/img/gallery/team-21.webp",
+        "w": 1600,
+        "h": 1201,
+        "alt": "",
+        "src800": "/img/gallery/team-21-800.webp"
+      },
+      {
+        "src": "/img/gallery/team-22.webp",
+        "w": 1600,
+        "h": 1201,
+        "alt": "",
+        "src800": "/img/gallery/team-22-800.webp"
       }
     ]
   },
@@ -389,7 +487,7 @@
             },
             "zone": [
               0.661,
-              1.0
+              1
             ]
           },
           {
@@ -444,8 +542,8 @@
               "alt": ""
             },
             "zone": [
-              0.0,
-              1.0
+              0,
+              1
             ]
           }
         ]
@@ -513,7 +611,7 @@
             },
             "zone": [
               0.62,
-              1.0
+              1
             ]
           },
           {
@@ -569,8 +667,8 @@
               "src800": "/img/photos/nemesis-carried-to-pad-800.webp"
             },
             "zone": [
-              0.0,
-              1.0
+              0,
+              1
             ]
           },
           {
@@ -657,7 +755,7 @@
             },
             "zone": [
               0.62,
-              1.0
+              1
             ]
           },
           {
@@ -711,8 +809,8 @@
               "h": 280
             },
             "zone": [
-              0.0,
-              1.0
+              0,
+              1
             ]
           },
           {
@@ -790,7 +888,7 @@
             },
             "zone": [
               0.62,
-              1.0
+              1
             ]
           }
         ]
@@ -1051,12 +1149,12 @@
           "The Software Department manages the complete computing architecture and code infrastructure of the experimental launch vehicles. Core activities focus on the development of the flight computer software, ensuring maximum reliability in data acquisition, processing, and the real-time execution of flight algorithms. The workflow integrates embedded systems programming, the development of telemetry communication interfaces, and the implementation of simulation architectures to validate flight logic and electronics prior to launch."
         ],
         "indexImage": {
-          "key": "photos/ground-station-sunset",
+          "key": "photos/fred-software-checks",
           "alt": "",
-          "src": "/img/photos/ground-station-sunset.webp",
+          "src": "/img/photos/fred-software-checks.webp",
           "w": 1600,
-          "h": 900,
-          "src800": "/img/photos/ground-station-sunset-800.webp"
+          "h": 1201,
+          "src800": "/img/photos/fred-software-checks-800.webp"
         },
         "sections": [
           {
@@ -1081,12 +1179,12 @@
               "The software infrastructure for the ground station is developed and maintained by the department. The system is engineered to communicate with the rocket via telemetry protocols, enabling the continuous reception of data packets. This information is decoded, visualized in real-time on a graphical dashboard dedicated to mission control, and saved locally to guarantee total redundancy of critical mission data."
             ],
             "image": {
-              "key": "photos/ground-station-sunset",
+              "key": "photos/ground-station-box",
               "alt": "",
-              "src": "/img/photos/ground-station-sunset.webp",
+              "src": "/img/photos/ground-station-box.webp",
               "w": 1600,
-              "h": 900,
-              "src800": "/img/photos/ground-station-sunset-800.webp"
+              "h": 1201,
+              "src800": "/img/photos/ground-station-box-800.webp"
             }
           },
           {
@@ -1177,12 +1275,12 @@
               "The prototype is assembled and finished by department members making use of our technical facilities: they will finish the components manufacturing by manually refining them and then proceed with their final assembly and integration. The final rocket integration process has to be carefully executed by following special checklist pre-made by the department to ensure that the protocols required by the competitions in which the association participates are satisfied."
             ],
             "image": {
-              "key": "photos/fin-can-integration",
+              "key": "photos/fred-rail-install",
               "alt": "",
-              "src": "/img/photos/fin-can-integration.webp",
+              "src": "/img/photos/fred-rail-install.webp",
               "w": 1600,
-              "h": 1202,
-              "src800": "/img/photos/fin-can-integration-800.webp"
+              "h": 1066,
+              "src800": "/img/photos/fred-rail-install-800.webp"
             }
           }
         ]
@@ -1249,12 +1347,12 @@
           "The electronics department work is focused on developing all of the on-board and ground systems. Their objective is to acquire ambient data, and make decisions on actuating subsystems, such as the recovery subsystem or the airbrakes."
         ],
         "indexImage": {
-          "key": "photos/electronics-workbench",
+          "key": "photos/fred-electronics-open",
           "alt": "",
-          "src": "/img/photos/electronics-workbench.webp",
+          "src": "/img/photos/fred-electronics-open.webp",
           "w": 1600,
-          "h": 1280,
-          "src800": "/img/photos/electronics-workbench-800.webp"
+          "h": 1200,
+          "src800": "/img/photos/fred-electronics-open-800.webp"
         },
         "sections": [
           {
@@ -1264,11 +1362,12 @@
               "The department develops its own PCBs for every subsystem on board, such as the payload, recovery subsystem and airbrakes. We cover the entire process, from defining the system requirements, drawing the PCB schematics, layout of the components to fully integrated tests."
             ],
             "image": {
-              "key": "photos/atlas-avionics-board",
+              "key": "photos/avionics-board-team",
               "alt": "",
-              "src": "/img/photos/atlas-avionics-board.webp",
-              "w": 720,
-              "h": 1280
+              "src": "/img/photos/avionics-board-team.webp",
+              "w": 1600,
+              "h": 1066,
+              "src800": "/img/photos/avionics-board-team-800.webp"
             }
           },
           {
@@ -1291,12 +1390,12 @@
             "title": "SENSORS and MICROCONTROLLERS",
             "text": [],
             "image": {
-              "key": "photos/electronics-workbench",
+              "key": "photos/soldering-detail",
               "alt": "",
-              "src": "/img/photos/electronics-workbench.webp",
+              "src": "/img/photos/soldering-detail.webp",
               "w": 1600,
-              "h": 1280,
-              "src800": "/img/photos/electronics-workbench-800.webp"
+              "h": 1066,
+              "src800": "/img/photos/soldering-detail-800.webp"
             }
           }
         ]
@@ -1312,12 +1411,12 @@
           "The Recovery System team is responsible for the design, development, and validation of the systems that enable the safe recovery of the rocket after flight. This includes the development of a double parachute-based descent system (first and second deployment) used to control and stabilize the rocket during landing operations, while protecting it from damage upon touchdown. Achieving this requires careful engineering, system integration, and extensive testing to guarantee success through all phases of recovery."
         ],
         "indexImage": {
-          "key": "photos/parachute-packing",
+          "key": "photos/parachute-assembly",
           "alt": "",
-          "src": "/img/photos/parachute-packing.webp",
+          "src": "/img/photos/parachute-assembly.webp",
           "w": 1600,
-          "h": 1066,
-          "src800": "/img/photos/parachute-packing-800.webp"
+          "h": 1200,
+          "src800": "/img/photos/parachute-assembly-800.webp"
         },
         "sections": [
           {
@@ -1327,12 +1426,12 @@
               "The department designs the complete recovery architecture of the launch vehicle, including drogue and main parachute systems, deployment mechanisms, shock cords, anchoring interfaces, and payload protection solutions. The design process focuses on achieving a balance between structural reliability, descent stability, mass optimization, and safe landing conditions. Particular attention is dedicated to the integration between avionics, pyrotechnic deployment systems, and the rocket structure to ensure synchronized and fault-tolerant operations during flight recovery phases."
             ],
             "image": {
-              "key": "photos/recovery-bay-parachute",
+              "key": "photos/parachute-sewing",
               "alt": "",
-              "src": "/img/photos/recovery-bay-parachute.webp",
+              "src": "/img/photos/parachute-sewing.webp",
               "w": 1600,
-              "h": 1280,
-              "src800": "/img/photos/recovery-bay-parachute-800.webp"
+              "h": 1200,
+              "src800": "/img/photos/parachute-sewing-800.webp"
             }
           },
           {
@@ -1356,12 +1455,12 @@
               "Extensive experimental activities are conducted to validate all recovery subsystems before flight operations. These tests include parachute deployment verification, ejection system characterization, tensile and load resistance testing, sensor integration checks, and full-scale recovery rehearsals. Continuous testing and iterative validation are essential to ensure mission safety and successful vehicle recovery after launch."
             ],
             "image": {
-              "key": "photos/parachute-packing",
+              "key": "photos/ejection-test-setup",
               "alt": "",
-              "src": "/img/photos/parachute-packing.webp",
+              "src": "/img/photos/ejection-test-setup.webp",
               "w": 1600,
-              "h": 1066,
-              "src800": "/img/photos/parachute-packing-800.webp"
+              "h": 1200,
+              "src800": "/img/photos/ejection-test-setup-800.webp"
             }
           }
         ]
@@ -1407,12 +1506,12 @@
               "Actively engaging in events and conferences is key for Aurora. These occasions provide valuable opportunities to present our projects, share technical knowledge, and engage directly with a wider audience, including companies, professionals and fellow students. At the same time, events serve as an important platform to promote and give visibility to our partners, by integrating them into displays and promotional materials."
             ],
             "image": {
-              "key": "photos/event-presentation",
+              "key": "photos/seminar-talk",
               "alt": "",
-              "src": "/img/photos/event-presentation.webp",
-              "w": 1600,
-              "h": 2000,
-              "src800": "/img/photos/event-presentation-800.webp"
+              "src": "/img/photos/seminar-talk.webp",
+              "w": 1200,
+              "h": 1600,
+              "src800": "/img/photos/seminar-talk-800.webp"
             }
           },
           {
