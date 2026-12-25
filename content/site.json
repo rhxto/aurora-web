@@ -9,7 +9,7 @@
       "instagram": "https://www.instagram.com/aurorarocketry/",
       "linkedin": "https://www.linkedin.com/company/aurora-rocketry/posts/?feedView=all"
     },
-    "copyright": "© 2024 Aurora Rocketry, All Rights Reserved",
+    "copyright": "© 2026 Aurora Rocketry, All Rights Reserved",
     "nav": [
       {
         "label": "PROJECTS",
@@ -1167,13 +1167,21 @@
               "The simulations include effects related to mass variation during motor burn, Mach-dependent aerodynamic drag, atmospheric perturbations, and nonlinearities introduced by mechanical actuators. These models are used both for the preliminary validation of control architectures and for the generation of realistic hardware-in-the-loop and software-in-the-loop test scenarios, which are essential to ensure the correct operation of the control system once implemented on the physical platform."
             ],
             "image": {
-              "key": "plots/atlas-simulator-simulink",
               "alt": "",
-              "src": "/img/plots/atlas-simulator-simulink.webp",
-              "w": 1551,
-              "h": 728,
-              "src800": "/img/plots/atlas-simulator-simulink-800.webp"
-            }
+              "src": "/img/plots/gnc-atlas-simulink.webp",
+              "w": 1600,
+              "h": 805,
+              "caption": "Atlas Simulink simulator"
+            },
+            "images": [
+              {
+                "alt": "",
+                "src": "/img/plots/gnc-atlas-simulink.webp",
+                "w": 1600,
+                "h": 805,
+                "caption": "Atlas Simulink simulator"
+              }
+            ]
           },
           {
             "id": "airbrake-control",
@@ -1183,12 +1191,35 @@
               "Different control approaches are studied and implemented, with particular focus on well-established and validated aerospace techniques, including PID controllers and model-based predictive strategies (simplified MPC). The algorithms are designed to operate in real time on embedded hardware, while satisfying computational constraints and reliability requirements imposed by the flight environment."
             ],
             "image": {
-              "key": "renders/airbrakes-arms",
-              "src": "/img/renders/airbrakes-arms.webp",
-              "w": 486,
-              "h": 447,
-              "alt": ""
-            }
+              "alt": "",
+              "src": "/img/renders/gnc-airbrakes-cad.webp",
+              "w": 726,
+              "h": 656,
+              "caption": "Airbrakes CAD"
+            },
+            "images": [
+              {
+                "alt": "",
+                "src": "/img/renders/gnc-airbrakes-cad.webp",
+                "w": 726,
+                "h": 656,
+                "caption": "Airbrakes CAD"
+              },
+              {
+                "alt": "",
+                "src": "/img/plots/gnc-airbrakes-predictive-pid.webp",
+                "w": 961,
+                "h": 407,
+                "caption": "Airbrakes opening with predictive-PID controller"
+              },
+              {
+                "alt": "",
+                "src": "/img/plots/gnc-airbrakes-predictive.webp",
+                "w": 962,
+                "h": 406,
+                "caption": "Airbrakes opening with predictive controller"
+              }
+            ]
           },
           {
             "id": "robustness",
@@ -1199,13 +1230,35 @@
               "The final objective is the development of an autonomous, reliable, and robust guidance and control system capable of ensuring accurate mission achievement even in highly dynamic and strongly perturbed flight scenarios."
             ],
             "image": {
-              "key": "plots/gnc-airbrake-controller",
               "alt": "",
-              "src": "/img/plots/gnc-airbrake-controller.webp",
-              "w": 1600,
-              "h": 874,
-              "src800": "/img/plots/gnc-airbrake-controller-800.webp"
-            }
+              "src": "/img/plots/gnc-montecarlo-apogee.webp",
+              "w": 1255,
+              "h": 652,
+              "caption": "Monte Carlo analysis of apogee precision under dispersed parameters and external disturbances"
+            },
+            "images": [
+              {
+                "alt": "",
+                "src": "/img/plots/gnc-montecarlo-apogee.webp",
+                "w": 1255,
+                "h": 652,
+                "caption": "Monte Carlo analysis of apogee precision under dispersed parameters and external disturbances"
+              },
+              {
+                "alt": "",
+                "src": "/img/plots/gnc-montecarlo-trajectories.webp",
+                "w": 1285,
+                "h": 652,
+                "caption": "Monte Carlo analysis: 3D trajectories"
+              },
+              {
+                "alt": "",
+                "src": "/img/plots/gnc-montecarlo-airbrakes.webp",
+                "w": 1234,
+                "h": 323,
+                "caption": "Monte Carlo analysis: airbrakes opening"
+              }
+            ]
           }
         ]
       },

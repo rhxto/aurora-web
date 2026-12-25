@@ -18,6 +18,7 @@ function figure(image, tag) {
   const kind = image.src.startsWith('/img/plots/') ? 'plot' : image.src.startsWith('/img/renders/') ? 'render' : 'photo';
   return `<div class="dept-fig dept-fig--${kind}"${kind === 'photo' ? '' : ` data-scope style="--fig-w:${image.w}px"`}>
       ${frame(image, { tag })}
+      ${image.caption ? `<p class="dept-fig__cap">${esc(image.caption)}</p>` : ''}
     </div>`;
 }
 
@@ -75,7 +76,8 @@ export function department({ site, departments }, index) {
     title: s.title,
     label: indexLabel(i, total),
     body: body(s),
-    media: figure(s.image),
+    // `images` (optional) stacks several captioned figures beside the copy; `image` is the first.
+    media: s.images && s.images.length > 1 ? `<div class="dept-figs">${s.images.map((im) => figure(im)).join('\n')}</div>` : figure((s.images && s.images[0]) || s.image),
     flip: i % 2 === 1,
     cls: s.text.length || s.list ? 'dept-section' : 'dept-section dept-section--plate',
   })).join('\n');
