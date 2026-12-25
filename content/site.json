@@ -429,45 +429,54 @@
     },
     "items": [
       {
-        "slug": "borealis",
-        "name": "BOREALIS",
-        "year": "2024",
-        "badge": "2024",
-        "cta": "DISCOVER BOREALIS",
-        "href": "/projects/borealis/",
+        "slug": "fred",
+        "name": "FRED",
+        "year": "2026",
+        "badge": "PROTOTYPE",
+        "cta": "DISCOVER FRED",
+        "href": "/projects/fred/",
         "patch": {
-          "src": "/img/patches/borealis.svg",
-          "w": 811,
-          "h": 719,
-          "alt": "Borealis mission patch: a rocket lifting off under an aurora, dated 2024"
+          "src": "/img/patches/fred.svg",
+          "w": 670,
+          "h": 582,
+          "alt": "FRED mission patch: a rocket crossed by a circuit board, Flight Research Experimental Device, Aurora Rocketry 2026"
         },
         "rocket": {
-          "src": "/img/rockets/borealis-render.png",
-          "w": 2048,
-          "h": 281,
-          "alt": "Side render of the Borealis rocket",
+          "src": "/img/rockets/fred-v2.webp",
+          "w": 2000,
+          "h": 599,
+          "alt": "Side CAD render of the FRED rocket",
           "orientation": "horizontal",
-          "nose": "right"
+          "nose": "left"
         },
         "overview": [
-          "Borealis is Aurora Rocketry’s first ever rocket, designed to test core subsystems. It features a commercial solid motor and a CO₂‑based dual‑deployment recovery system. Its aluminum airframe, optimized nosecone, and fin geometry ensure low drag and stable flight. Borealis also integrates a simple, first‑generation avionics board."
+          "FRED — Flight Research Experimental Device — is a small-scale rocket the team uses for its internal tests. It carries no dedicated payload: each flight is a chance to try out subsystems designed and built in-house, from the solid rocket motor developed by the Propulsion Department to the avionics and the parachute.",
+          "Standing 91 cm tall, FRED was designed and built entirely in Forlì. It is not a one-flight rocket: the team launches it repeatedly, and on its most recent flight, in October 2026, it reached an apogee of 160 m before being recovered under its parachute."
         ],
         "specs": [
           {
             "label": "ROLE",
-            "value": "Subsystem test vehicle"
+            "value": "Internal test vehicle"
           },
           {
             "label": "MOTOR",
-            "value": "Commercial solid"
+            "value": "In-house solid"
           },
           {
             "label": "RECOVERY",
-            "value": "CO₂ dual‑deployment"
+            "value": "Single parachute"
           },
           {
-            "label": "AIRFRAME",
-            "value": "Aluminum"
+            "label": "APOGEE",
+            "value": "160 m"
+          },
+          {
+            "label": "LENGTH",
+            "value": "0.91 m"
+          },
+          {
+            "label": "DIAMETER",
+            "value": "85 mm"
           }
         ],
         "sections": [
@@ -475,18 +484,18 @@
             "id": "propulsion",
             "title": "PROPULSION",
             "text": [
-              "Borealis is powered by a commercial solid rocket motor, selected for its reliable thrust and stable ascent profile, ensuring safe liftoff and controlled flight. The Propulsion team is reverse-engineering this motor to develop and test an in-house solid engine."
+              "In the field of solid rocket motors, the department is engaged in the development of the motor that will be launched on a reduced-scale prototype - FRED - and in its future evolutions. The project includes the design of the nozzle, combustion chamber, and solid grain, manufactured using potassium nitrate- and sorbitol-based mixtures, with additives to enhance performance.",
+              "In parallel, a dedicated test chamber is being developed for grain characterization, enabling pressure data acquisition and validation of predictive models, thus laying the groundwork for larger and higher-performance motors."
             ],
             "image": {
-              "key": "photos/solid-motor-closeup",
-              "alt": "",
-              "src": "/img/photos/solid-motor-closeup.webp",
-              "w": 946,
-              "h": 2048,
-              "src800": "/img/photos/solid-motor-closeup-800.webp"
+              "key": "renders/solid-motor-cad",
+              "src": "/img/renders/solid-motor-cad.webp",
+              "w": 998,
+              "h": 121,
+              "alt": ""
             },
             "zone": [
-              0.661,
+              0.73,
               1
             ]
           },
@@ -494,56 +503,186 @@
             "id": "recovery",
             "title": "RECOVERY",
             "text": [
-              "Borealis uses a dual‑deployment system with CO₂‑powered nosecone separation, releasing a drogue at apogee and a main parachute later for a stable, low‑impact landing."
+              "FRED comes back under a single recovery parachute, made by the team. There are no airbrakes: the descent relies on the parachute alone, released by e-matches that are fired by the flight electronics."
             ],
             "image": {
-              "key": "photos/recovery-hardware-table",
               "alt": "",
-              "src": "/img/photos/recovery-hardware-table.webp",
+              "src": "/img/photos/fred-descent.webp",
               "w": 1600,
               "h": 1066,
-              "src800": "/img/photos/recovery-hardware-table-800.webp"
+              "src800": "/img/photos/fred-descent-800.webp"
             },
             "zone": [
-              0.2,
-              0.45
+              0.15,
+              0.47
             ]
           },
           {
             "id": "electronics",
             "title": "ELECTRONICS",
             "text": [
-              "Borealis features a single, integrated avionics board with essential sensors, basic telemetry, and automated parachute deployment. Compared to Nemesis, Borealis adopts a simpler first‑generation design focused on core flight functions only."
+              "The avionics are built around “Manny”, the board that hosts the main flight logic. It carries the IMU and the barometer, together with the terminals that fire the parachute e-matches.",
+              "Manny is connected to the antenna board, AMI, which takes the data packets it collects, adds the GPS position and transmits them over LoRa to the ground station."
             ],
             "image": {
-              "key": "photos/borealis-ground-station-team",
               "alt": "",
-              "src": "/img/photos/borealis-ground-station-team.webp",
-              "w": 1600,
-              "h": 1200,
-              "src800": "/img/photos/borealis-ground-station-team-800.webp"
+              "src": "/img/photos/fred-ebay-showcase.webp",
+              "w": 1200,
+              "h": 1600,
+              "src800": "/img/photos/fred-ebay-showcase-800.webp"
             },
             "zone": [
-              0.548,
-              0.661
+              0.47,
+              0.73
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "atlas",
+        "name": "ATLAS",
+        "year": "2026",
+        "badge": "EUROC 2026",
+        "cta": "DISCOVER ATLAS",
+        "href": "/projects/atlas/",
+        "patch": {
+          "src": "/img/patches/atlas.svg",
+          "w": 2017,
+          "h": 2017,
+          "alt": "Atlas mission patch: Atlas holding the Earth with a rocket orbiting, EUROC 2026"
+        },
+        "rocket": {
+          "src": "/img/rockets/atlas-v23.webp",
+          "w": 2400,
+          "h": 305,
+          "alt": "Side CAD render of the Atlas rocket",
+          "orientation": "horizontal",
+          "nose": "left"
+        },
+        "overview": [
+          "Atlas is the result of everything we’ve learnt from previous projects, by addressing past data, limitations and operational challenges. The airframe now features lightweight glass-fiber composite, reducing mass while enhancing structural performance. A newly developed active airbrake system improves apogee accuracy, and both the recovery and the electronics bays have been redesigned for greater modularity, reliability and accessibility. At its core, Atlas is powered by a solid motor and equipped with our in-house developed avionics."
+        ],
+        "specs": [
+          {
+            "label": "MOTOR",
+            "value": "M-class solid"
+          },
+          {
+            "label": "AIRFRAME",
+            "value": "Glass-fiber composite"
+          },
+          {
+            "label": "CONTROL",
+            "value": "Active airbrakes"
+          },
+          {
+            "label": "FLIGHT COMPUTER",
+            "value": "ESP32-S3"
+          },
+          {
+            "label": "PAYLOAD LOADS",
+            "value": "up to 10 g"
+          },
+          {
+            "label": "LENGTH",
+            "value": "2.97 m"
+          },
+          {
+            "label": "DIAMETER",
+            "value": "150 mm"
+          }
+        ],
+        "sections": [
+          {
+            "id": "propulsion",
+            "title": "PROPULSION",
+            "text": [
+              "The propulsion system features a high-performance M-class solid rocket motor. With its short burn time, high thrust output and reliable Imax propellant, it delivers rapid acceleration and predictable performance. Its plugged configuration makes it ideal for rockets using fully independent avionics-based deployment systems."
+            ],
+            "image": {
+              "key": "photos/motor-assembly-table",
+              "alt": "",
+              "src": "/img/photos/motor-assembly-table.webp",
+              "w": 1600,
+              "h": 1205,
+              "src800": "/img/photos/motor-assembly-table-800.webp"
+            },
+            "zone": [
+              0.605,
+              1
+            ]
+          },
+          {
+            "id": "recovery",
+            "title": "RECOVERY",
+            "text": [
+              "The recovery system has undergone a substantial redesign, introducing a refined pressure-chamber based system with improved reliability, cleaner mechanical interfaces, and better separation sequencing compared to Nemesis. The upgraded routing of harnesses and load paths, along with a more predictable deployment envelope, will contribute to a more robust and functional recovery subsystem."
+            ],
+            "image": {
+              "key": "photos/recovery-3d-printed-parts",
+              "alt": "",
+              "src": "/img/photos/recovery-3d-printed-parts.webp",
+              "w": 1152,
+              "h": 2048,
+              "src800": "/img/photos/recovery-3d-printed-parts-800.webp"
+            },
+            "zone": [
+              0.155,
+              0.425
+            ]
+          },
+          {
+            "id": "electronics",
+            "title": "ELECTRONICS",
+            "text": [
+              "Atlas avionics undergoes a major upgrade with a modular four-board architecture connected through a central backplane: microcontroller (an ESP32-S3), integrated sensing suite, radio telemetry and GPS reception, and the power-management stage. A custom battery pack powers the system, while activation uses high-current MOSFETs for pyrotechnics and air-brake control. Ground support reuses Nemesis’ station to provide real-time telemetry via its high-gain antenna and dedicated receiver."
+            ],
+            "image": {
+              "key": "renders/atlas-ebay-cad",
+              "src": "/img/renders/atlas-ebay-cad.webp",
+              "w": 511,
+              "h": 449,
+              "alt": ""
+            },
+            "zone": [
+              0.43,
+              0.58
             ]
           },
           {
             "id": "aerostructure",
             "title": "AERODYNAMICS and STRUCTURE",
             "text": [
-              "The rocket’s airframe is designed to be lightweight yet robust, built primarily from aluminum. The nosecone, fins and geometry minimise drag and maintain a stable centre of pressure/center of mass relationship throughout the flight, providing consistent stability."
+              "The airframe design transitions to a hybrid structure: a combination of fiberglass, Kevlar-reinforced sections, and composite-integrated modules to improve structural strength, manufacturability, and mass efficiency while ensuring electromagnetic transparency for antenna transmission. Key upgrades include a redesigned monocoque assembly for easier component replacement and improved integration access, plus a more ergonomic ABS internal layout featuring dedicated removable hatches, internal aluminum skeletons for mounting electronics, and cleaner routing of cables and avionics."
             ],
             "image": {
-              "key": "renders/borealis-inside",
-              "src": "/img/renders/borealis-inside.webp",
-              "w": 1919,
-              "h": 156,
-              "alt": ""
+              "alt": "Side CAD render of the Atlas rocket with a see-through airframe showing its internal modules",
+              "src": "/img/renders/atlas-cutaway.webp",
+              "w": 2400,
+              "h": 305,
+              "profile": true
             },
             "zone": [
               0,
               1
+            ]
+          },
+          {
+            "id": "payload",
+            "title": "PAYLOAD",
+            "text": [
+              "Developed in collaboration with IRST (Istituto Romagnolo per lo Studio dei Tumori), a well-acclaimed cancer research institute, our biomedical payload investigates the behaviour of tumour cells during launch conditions and under high acceleration loads up to 10 g, providing insights into the way extreme mechanical stress influences cellular structures and biological responses."
+            ],
+            "image": {
+              "key": "renders/payload-box-cad",
+              "alt": "",
+              "src": "/img/renders/payload-box-cad.webp",
+              "w": 863,
+              "h": 758
+            },
+            "zone": [
+              0.11,
+              0.155
             ]
           }
         ]
@@ -706,57 +845,45 @@
         ]
       },
       {
-        "slug": "atlas",
-        "name": "ATLAS",
-        "year": "2026",
-        "badge": "EUROC 2026",
-        "cta": "DISCOVER ATLAS",
-        "href": "/projects/atlas/",
+        "slug": "borealis",
+        "name": "BOREALIS",
+        "year": "2024",
+        "badge": "2024",
+        "cta": "DISCOVER BOREALIS",
+        "href": "/projects/borealis/",
         "patch": {
-          "src": "/img/patches/atlas.svg",
-          "w": 2017,
-          "h": 2017,
-          "alt": "Atlas mission patch: Atlas holding the Earth with a rocket orbiting, EUROC 2026"
+          "src": "/img/patches/borealis.svg",
+          "w": 811,
+          "h": 719,
+          "alt": "Borealis mission patch: a rocket lifting off under an aurora, dated 2024"
         },
         "rocket": {
-          "src": "/img/rockets/atlas-v23.webp",
-          "w": 2400,
-          "h": 305,
-          "alt": "Side CAD render of the Atlas rocket",
+          "src": "/img/rockets/borealis-render.png",
+          "w": 2048,
+          "h": 281,
+          "alt": "Side render of the Borealis rocket",
           "orientation": "horizontal",
-          "nose": "left"
+          "nose": "right"
         },
         "overview": [
-          "Atlas is the result of everything we’ve learnt from previous projects, by addressing past data, limitations and operational challenges. The airframe now features lightweight glass-fiber composite, reducing mass while enhancing structural performance. A newly developed active airbrake system improves apogee accuracy, and both the recovery and the electronics bays have been redesigned for greater modularity, reliability and accessibility. At its core, Atlas is powered by a solid motor and equipped with our in-house developed avionics."
+          "Borealis is Aurora Rocketry’s first ever rocket, designed to test core subsystems. It features a commercial solid motor and a CO₂‑based dual‑deployment recovery system. Its aluminum airframe, optimized nosecone, and fin geometry ensure low drag and stable flight. Borealis also integrates a simple, first‑generation avionics board."
         ],
         "specs": [
           {
+            "label": "ROLE",
+            "value": "Subsystem test vehicle"
+          },
+          {
             "label": "MOTOR",
-            "value": "M-class solid"
+            "value": "Commercial solid"
+          },
+          {
+            "label": "RECOVERY",
+            "value": "CO₂ dual‑deployment"
           },
           {
             "label": "AIRFRAME",
-            "value": "Glass-fiber composite"
-          },
-          {
-            "label": "CONTROL",
-            "value": "Active airbrakes"
-          },
-          {
-            "label": "FLIGHT COMPUTER",
-            "value": "ESP32-S3"
-          },
-          {
-            "label": "PAYLOAD LOADS",
-            "value": "up to 10 g"
-          },
-          {
-            "label": "LENGTH",
-            "value": "2.97 m"
-          },
-          {
-            "label": "DIAMETER",
-            "value": "150 mm"
+            "value": "Aluminum"
           }
         ],
         "sections": [
@@ -764,18 +891,18 @@
             "id": "propulsion",
             "title": "PROPULSION",
             "text": [
-              "The propulsion system features a high-performance M-class solid rocket motor. With its short burn time, high thrust output and reliable Imax propellant, it delivers rapid acceleration and predictable performance. Its plugged configuration makes it ideal for rockets using fully independent avionics-based deployment systems."
+              "Borealis is powered by a commercial solid rocket motor, selected for its reliable thrust and stable ascent profile, ensuring safe liftoff and controlled flight. The Propulsion team is reverse-engineering this motor to develop and test an in-house solid engine."
             ],
             "image": {
-              "key": "photos/motor-assembly-table",
+              "key": "photos/solid-motor-closeup",
               "alt": "",
-              "src": "/img/photos/motor-assembly-table.webp",
-              "w": 1600,
-              "h": 1205,
-              "src800": "/img/photos/motor-assembly-table-800.webp"
+              "src": "/img/photos/solid-motor-closeup.webp",
+              "w": 946,
+              "h": 2048,
+              "src800": "/img/photos/solid-motor-closeup-800.webp"
             },
             "zone": [
-              0.605,
+              0.661,
               1
             ]
           },
@@ -783,183 +910,56 @@
             "id": "recovery",
             "title": "RECOVERY",
             "text": [
-              "The recovery system has undergone a substantial redesign, introducing a refined pressure-chamber based system with improved reliability, cleaner mechanical interfaces, and better separation sequencing compared to Nemesis. The upgraded routing of harnesses and load paths, along with a more predictable deployment envelope, will contribute to a more robust and functional recovery subsystem."
+              "Borealis uses a dual‑deployment system with CO₂‑powered nosecone separation, releasing a drogue at apogee and a main parachute later for a stable, low‑impact landing."
             ],
             "image": {
-              "key": "photos/recovery-3d-printed-parts",
+              "key": "photos/recovery-hardware-table",
               "alt": "",
-              "src": "/img/photos/recovery-3d-printed-parts.webp",
-              "w": 1152,
-              "h": 2048,
-              "src800": "/img/photos/recovery-3d-printed-parts-800.webp"
+              "src": "/img/photos/recovery-hardware-table.webp",
+              "w": 1600,
+              "h": 1066,
+              "src800": "/img/photos/recovery-hardware-table-800.webp"
             },
             "zone": [
-              0.155,
-              0.425
+              0.2,
+              0.45
             ]
           },
           {
             "id": "electronics",
             "title": "ELECTRONICS",
             "text": [
-              "Atlas avionics undergoes a major upgrade with a modular four-board architecture connected through a central backplane: microcontroller (an ESP32-S3), integrated sensing suite, radio telemetry and GPS reception, and the power-management stage. A custom battery pack powers the system, while activation uses high-current MOSFETs for pyrotechnics and air-brake control. Ground support reuses Nemesis’ station to provide real-time telemetry via its high-gain antenna and dedicated receiver."
+              "Borealis features a single, integrated avionics board with essential sensors, basic telemetry, and automated parachute deployment. Compared to Nemesis, Borealis adopts a simpler first‑generation design focused on core flight functions only."
             ],
             "image": {
-              "key": "renders/atlas-ebay-cad",
-              "src": "/img/renders/atlas-ebay-cad.webp",
-              "w": 511,
-              "h": 449,
-              "alt": ""
+              "key": "photos/borealis-ground-station-team",
+              "alt": "",
+              "src": "/img/photos/borealis-ground-station-team.webp",
+              "w": 1600,
+              "h": 1200,
+              "src800": "/img/photos/borealis-ground-station-team-800.webp"
             },
             "zone": [
-              0.43,
-              0.58
+              0.548,
+              0.661
             ]
           },
           {
             "id": "aerostructure",
             "title": "AERODYNAMICS and STRUCTURE",
             "text": [
-              "The airframe design transitions to a hybrid structure: a combination of fiberglass, Kevlar-reinforced sections, and composite-integrated modules to improve structural strength, manufacturability, and mass efficiency while ensuring electromagnetic transparency for antenna transmission. Key upgrades include a redesigned monocoque assembly for easier component replacement and improved integration access, plus a more ergonomic ABS internal layout featuring dedicated removable hatches, internal aluminum skeletons for mounting electronics, and cleaner routing of cables and avionics."
+              "The rocket’s airframe is designed to be lightweight yet robust, built primarily from aluminum. The nosecone, fins and geometry minimise drag and maintain a stable centre of pressure/center of mass relationship throughout the flight, providing consistent stability."
             ],
             "image": {
-              "alt": "Side CAD render of the Atlas rocket with a see-through airframe showing its internal modules",
-              "src": "/img/renders/atlas-cutaway.webp",
-              "w": 2400,
-              "h": 305,
-              "profile": true
+              "key": "renders/borealis-inside",
+              "src": "/img/renders/borealis-inside.webp",
+              "w": 1919,
+              "h": 156,
+              "alt": ""
             },
             "zone": [
               0,
               1
-            ]
-          },
-          {
-            "id": "payload",
-            "title": "PAYLOAD",
-            "text": [
-              "Developed in collaboration with IRST (Istituto Romagnolo per lo Studio dei Tumori), a well-acclaimed cancer research institute, our biomedical payload investigates the behaviour of tumour cells during launch conditions and under high acceleration loads up to 10 g, providing insights into the way extreme mechanical stress influences cellular structures and biological responses."
-            ],
-            "image": {
-              "key": "renders/payload-box-cad",
-              "alt": "",
-              "src": "/img/renders/payload-box-cad.webp",
-              "w": 863,
-              "h": 758
-            },
-            "zone": [
-              0.11,
-              0.155
-            ]
-          }
-        ]
-      },
-      {
-        "slug": "fred",
-        "name": "FRED",
-        "year": "2026",
-        "badge": "PROTOTYPE",
-        "cta": "DISCOVER FRED",
-        "href": "/projects/fred/",
-        "patch": {
-          "src": "/img/patches/fred.svg",
-          "w": 670,
-          "h": 582,
-          "alt": "FRED mission patch: a rocket crossed by a circuit board, Flight Research Experimental Device, Aurora Rocketry 2026"
-        },
-        "rocket": {
-          "src": "/img/rockets/fred-v2.webp",
-          "w": 2000,
-          "h": 599,
-          "alt": "Side CAD render of the FRED rocket",
-          "orientation": "horizontal",
-          "nose": "left"
-        },
-        "overview": [
-          "FRED — Flight Research Experimental Device — is a small-scale rocket the team uses for its internal tests. It carries no dedicated payload: each flight is a chance to try out subsystems designed and built in-house, from the solid rocket motor developed by the Propulsion Department to the avionics and the parachute.",
-          "Standing 91 cm tall, FRED was designed and built entirely in Forlì. It is not a one-flight rocket: the team launches it repeatedly, and on its most recent flight, in October 2026, it reached an apogee of 160 m before being recovered under its parachute."
-        ],
-        "specs": [
-          {
-            "label": "ROLE",
-            "value": "Internal test vehicle"
-          },
-          {
-            "label": "MOTOR",
-            "value": "In-house solid"
-          },
-          {
-            "label": "RECOVERY",
-            "value": "Single parachute"
-          },
-          {
-            "label": "APOGEE",
-            "value": "160 m"
-          },
-          {
-            "label": "LENGTH",
-            "value": "0.91 m"
-          },
-          {
-            "label": "DIAMETER",
-            "value": "85 mm"
-          }
-        ],
-        "sections": [
-          {
-            "id": "propulsion",
-            "title": "PROPULSION",
-            "text": [
-              "In the field of solid rocket motors, the department is engaged in the development of the motor that will be launched on a reduced-scale prototype - FRED - and in its future evolutions. The project includes the design of the nozzle, combustion chamber, and solid grain, manufactured using potassium nitrate- and sorbitol-based mixtures, with additives to enhance performance.",
-              "In parallel, a dedicated test chamber is being developed for grain characterization, enabling pressure data acquisition and validation of predictive models, thus laying the groundwork for larger and higher-performance motors."
-            ],
-            "image": {
-              "key": "renders/solid-motor-cad",
-              "src": "/img/renders/solid-motor-cad.webp",
-              "w": 998,
-              "h": 121,
-              "alt": ""
-            },
-            "zone": [
-              0.73,
-              1
-            ]
-          },
-          {
-            "id": "recovery",
-            "title": "RECOVERY",
-            "text": [
-              "FRED comes back under a single recovery parachute, made by the team. There are no airbrakes: the descent relies on the parachute alone, released by e-matches that are fired by the flight electronics."
-            ],
-            "image": {
-              "alt": "",
-              "src": "/img/photos/fred-descent.webp",
-              "w": 1600,
-              "h": 1066,
-              "src800": "/img/photos/fred-descent-800.webp"
-            },
-            "zone": [
-              0.15,
-              0.47
-            ]
-          },
-          {
-            "id": "electronics",
-            "title": "ELECTRONICS",
-            "text": [
-              "The avionics are built around “Manny”, the board that hosts the main flight logic. It carries the IMU and the barometer, together with the terminals that fire the parachute e-matches.",
-              "Manny is connected to the antenna board, AMI, which takes the data packets it collects, adds the GPS position and transmits them over LoRa to the ground station."
-            ],
-            "image": {
-              "alt": "",
-              "src": "/img/photos/fred-ebay-showcase.webp",
-              "w": 1200,
-              "h": 1600,
-              "src800": "/img/photos/fred-ebay-showcase-800.webp"
-            },
-            "zone": [
-              0.47,
-              0.73
             ]
           }
         ]
