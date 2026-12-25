@@ -1,10 +1,14 @@
-# Builds the static site and publishes it to GitHub Pages on every push to main.
+# Builds both versions of the site and publishes them to GitHub Pages on every push to simple:
+#   <site>/        the simple version (this branch)
+#   <site>/full/   the full-effects version (git tag full-effects-v1)
+# One-time setup, besides the one below: Settings → Environments → github-pages → Deployment
+# branches must allow the branch `simple`.
 # One-time setup: repository Settings → Pages → Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [simple]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: full-effects-v1
+          path: .full
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -29,6 +37,8 @@ jobs:
       # base_path is "/<repo>" for a project site and "" once a custom domain is set,
       # so the same workflow keeps working after moving to aurorarocketry.eu.
       - run: node build.mjs --base "${{ steps.pages.outputs.base_path }}"
+      - run: node .full/build.mjs --base "${{ steps.pages.outputs.base_path }}/full"
+      - run: cp -R .full/dist dist/full
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
