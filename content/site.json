@@ -836,7 +836,7 @@
       {
         "slug": "fred",
         "name": "FRED",
-        "year": "",
+        "year": "2026",
         "badge": "PROTOTYPE",
         "cta": "DISCOVER FRED",
         "href": "/projects/fred/",
@@ -855,20 +855,25 @@
           "nose": "left"
         },
         "overview": [
-          "FRED is the reduced-scale prototype that will fly the in-house solid rocket motor developed by the Propulsion Department, laying the groundwork for its future evolutions."
+          "FRED — Flight Research Experimental Device — is a small-scale rocket the team uses for its internal tests. It carries no dedicated payload: each flight is a chance to try out subsystems designed and built in-house, from the solid rocket motor developed by the Propulsion Department to the avionics and the parachute.",
+          "Standing 80 cm tall, FRED was designed and built entirely in Forlì, and completed its first successful flight in October 2026, reaching an apogee of 160 m before being recovered under its parachute."
         ],
         "specs": [
           {
-            "label": "TYPE",
-            "value": "Reduced-scale prototype"
+            "label": "ROLE",
+            "value": "Internal test vehicle"
           },
           {
             "label": "MOTOR",
-            "value": "In-house solid (SRAD)"
+            "value": "In-house solid"
           },
           {
-            "label": "PROPELLANT",
-            "value": "Potassium nitrate / sorbitol"
+            "label": "RECOVERY",
+            "value": "Single parachute"
+          },
+          {
+            "label": "APOGEE",
+            "value": "160 m"
           }
         ],
         "sections": [
@@ -887,8 +892,45 @@
               "alt": ""
             },
             "zone": [
-              0.62,
+              0.7,
               1
+            ]
+          },
+          {
+            "id": "recovery",
+            "title": "RECOVERY",
+            "text": [
+              "FRED comes back under a single recovery parachute, made by the team. There are no airbrakes: the descent relies on the parachute alone, released by e-matches that are fired by the flight electronics."
+            ],
+            "image": {
+              "alt": "",
+              "src": "/img/photos/fred-descent.webp",
+              "w": 1600,
+              "h": 1066,
+              "src800": "/img/photos/fred-descent-800.webp"
+            },
+            "zone": [
+              0.17,
+              0.5
+            ]
+          },
+          {
+            "id": "electronics",
+            "title": "ELECTRONICS",
+            "text": [
+              "The avionics are built around “Manny”, the board that hosts the main flight logic. It carries the IMU and the barometer, together with the terminals that fire the parachute e-matches.",
+              "Manny is connected to the antenna board, AMI, which takes the data packets it collects, adds the GPS position and transmits them over LoRa to the ground station."
+            ],
+            "image": {
+              "alt": "",
+              "src": "/img/photos/fred-ebay-showcase.webp",
+              "w": 1200,
+              "h": 1600,
+              "src800": "/img/photos/fred-ebay-showcase-800.webp"
+            },
+            "zone": [
+              0.5,
+              0.7
             ]
           }
         ]
@@ -1684,6 +1726,15 @@
             "w": 727,
             "h": 188,
             "alt": "Bandini Cuscinetti logo"
+          },
+          {
+            "name": "Bandini Industrial – Prevention & Maintenance",
+            "href": "https://bandiniindustrial.com/",
+            "plate": "light",
+            "src": "/img/partners/bandini-industrial.png",
+            "w": 321,
+            "h": 102,
+            "alt": "Bandini Industrial logo"
           },
           {
             "name": "WD-40",
