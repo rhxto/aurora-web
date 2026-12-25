@@ -1285,7 +1285,8 @@
             "id": "flight-computer",
             "title": "FLIGHT COMPUTER and EMBEDDED SYSTEMS",
             "text": [
-              "The department handles high-frequency data acquisition and filtering from onboard sensors. Critical flight algorithms are designed and implemented to identify the rocket's attitude and flight states, which are necessary to safely command the actuation of recovery systems (parachutes) and active trajectory control (airbrakes). Furthermore, the team ensures the persistent and structured logging of flight data to the rocket's internal memory for comprehensive post-mission analysis."
+              "The department handles high-frequency data acquisition and filtering from onboard sensors. Critical flight algorithms are designed and implemented to identify the rocket's attitude and flight states, which are necessary to safely command the actuation of recovery systems (parachutes) and active trajectory control (airbrakes). Furthermore, the team ensures the persistent and structured logging of flight data to the rocket's internal memory for comprehensive post-mission analysis.",
+              "The flight controller is built on an ESP32. In flight it detects apogee, fires the e-matches that release the parachute and logs the data on board."
             ],
             "image": {
               "key": "photos/software-coding",
@@ -1293,29 +1294,76 @@
               "src": "/img/photos/software-coding.webp",
               "w": 960,
               "h": 1280,
-              "src800": "/img/photos/software-coding-800.webp"
-            }
+              "src800": "/img/photos/software-coding-800.webp",
+              "caption": "Flight software development"
+            },
+            "images": [
+              {
+                "key": "photos/software-coding",
+                "alt": "",
+                "src": "/img/photos/software-coding.webp",
+                "w": 960,
+                "h": 1280,
+                "src800": "/img/photos/software-coding-800.webp",
+                "caption": "Flight software development"
+              },
+              {
+                "alt": "",
+                "src": "/img/photos/antenna-board-closeup.webp",
+                "w": 1600,
+                "h": 1229,
+                "src800": "/img/photos/antenna-board-closeup-800.webp",
+                "caption": "AMI antenna board"
+              },
+              {
+                "alt": "",
+                "src": "/img/photos/fred-ebay-night-team.webp",
+                "w": 1600,
+                "h": 1200,
+                "src800": "/img/photos/fred-ebay-night-team-800.webp",
+                "caption": "Software and electronics team members with the FRED electronics bay"
+              }
+            ]
           },
           {
             "id": "groundstation",
             "title": "GROUNDSTATION INFRASTRUCTURE",
             "text": [
-              "The software infrastructure for the ground station is developed and maintained by the department. The system is engineered to communicate with the rocket via telemetry protocols, enabling the continuous reception of data packets. This information is decoded, visualized in real-time on a graphical dashboard dedicated to mission control, and saved locally to guarantee total redundancy of critical mission data."
+              "The software infrastructure for the ground station is developed and maintained by the department. The system is engineered to communicate with the rocket via telemetry protocols, enabling the continuous reception of data packets. This information is decoded, visualized in real-time on a graphical dashboard dedicated to mission control, and saved locally to guarantee total redundancy of critical mission data.",
+              "The ground station hardware combines ESP32 and STM32 boards and receives the rocket’s telemetry over LoRa. The dashboard follows the mission stage by stage, plotting acceleration, velocity, altitude and pressure live, together with the GPS ground track."
             ],
             "image": {
-              "key": "photos/ground-station-box",
               "alt": "",
-              "src": "/img/photos/ground-station-box.webp",
-              "w": 1600,
-              "h": 1201,
-              "src800": "/img/photos/ground-station-box-800.webp"
-            }
+              "src": "/img/plots/ground-station-dashboard.webp",
+              "w": 2250,
+              "h": 1148,
+              "caption": "Ground station dashboard"
+            },
+            "images": [
+              {
+                "alt": "",
+                "src": "/img/plots/ground-station-dashboard.webp",
+                "w": 2250,
+                "h": 1148,
+                "caption": "Ground station dashboard"
+              },
+              {
+                "key": "photos/ground-station-box",
+                "alt": "",
+                "src": "/img/photos/ground-station-box.webp",
+                "w": 1600,
+                "h": 1201,
+                "src800": "/img/photos/ground-station-box-800.webp",
+                "caption": "Ground station unit"
+              }
+            ]
           },
           {
             "id": "real-time-simulation",
             "title": "REAL-TIME SIMULATION",
             "text": [
-              "In close synergy with the Mission Analysis department, the division integrates mathematical and simulation models with the actual hardware and software of the rocket. A Hardware-in-the-Loop testing environment is configured to inject simulated flight data directly into the onboard computer in real-time. This process allows for rigorous testing of the entire acquisition, processing, and algorithm actuation chain in a safe environment, effectively validating the system's behavior on the ground."
+              "In close synergy with the Mission Analysis department, the division integrates mathematical and simulation models with the actual hardware and software of the rocket. A Hardware-in-the-Loop testing environment is configured to inject simulated flight data directly into the onboard computer in real-time. This process allows for rigorous testing of the entire acquisition, processing, and algorithm actuation chain in a safe environment, effectively validating the system's behavior on the ground.",
+              "In practice, a Python test harness plays the part of the environment: the flight simulation runs inside it and, through a dedicated interface, it hands the flight computer the sensor readings whenever the computer asks for them."
             ],
             "image": {
               "key": "photos/software-lab",
