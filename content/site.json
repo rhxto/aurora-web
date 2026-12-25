@@ -570,12 +570,17 @@
           "nose": "top"
         },
         "overview": [
-          "Aurora’s first competition rocket, Nemesis, is a single-stage vehicle, powered by a commercial solid motor, designed to carry a 1 kg payload up to an apogee of 3000 m and to return safely to the ground thanks to a recovery system. The rocket is designed with reliability, ease of maintenance and assembly in mind. The aerostructure ensures stability and integrity, housing the propulsion system, electronics bay, recovery system, and our payload, Aether."
+          "Aurora’s first competition rocket, Nemesis, is a single-stage vehicle, powered by a commercial solid motor, designed to carry a 1 kg payload up to an apogee of 3000 m and to return safely to the ground thanks to a recovery system. The rocket is designed with reliability, ease of maintenance and assembly in mind. The aerostructure ensures stability and integrity, housing the propulsion system, electronics bay, recovery system, and our payload, Aether.",
+          "At EuRoC 2025 Nemesis reached an apogee of 2742 m, 24.7 seconds after lift-off."
         ],
         "specs": [
           {
             "label": "TARGET APOGEE",
             "value": "3000 m"
+          },
+          {
+            "label": "APOGEE REACHED",
+            "value": "2742 m"
           },
           {
             "label": "PAYLOAD",
@@ -592,6 +597,14 @@
           {
             "label": "TELEMETRY",
             "value": "868 MHz"
+          },
+          {
+            "label": "LENGTH",
+            "value": "2.93 m"
+          },
+          {
+            "label": "DIAMETER",
+            "value": "150 mm"
           }
         ],
         "sections": [
@@ -610,7 +623,7 @@
               "src800": "/img/photos/motor-assembly-table-800.webp"
             },
             "zone": [
-              0.62,
+              0.61,
               1
             ]
           },
@@ -629,8 +642,8 @@
               "src800": "/img/photos/nemesis-recovery-bay-800.webp"
             },
             "zone": [
-              0.2,
-              0.45
+              0.225,
+              0.468
             ]
           },
           {
@@ -648,8 +661,8 @@
               "src800": "/img/photos/pcb-soldering-800.webp"
             },
             "zone": [
-              0.45,
-              0.6
+              0.468,
+              0.61
             ]
           },
           {
@@ -686,8 +699,8 @@
               "src800": "/img/photos/payload-cubesat-assembly-800.webp"
             },
             "zone": [
-              0.05,
-              0.2
+              0.15,
+              0.22
             ]
           }
         ]
@@ -706,9 +719,9 @@
           "alt": "Atlas mission patch: Atlas holding the Earth with a rocket orbiting, EUROC 2026"
         },
         "rocket": {
-          "src": "/img/rockets/atlas-render.png",
-          "w": 1727,
-          "h": 280,
+          "src": "/img/rockets/atlas-v23.webp",
+          "w": 2400,
+          "h": 305,
           "alt": "Side CAD render of the Atlas rocket",
           "orientation": "horizontal",
           "nose": "left"
@@ -736,6 +749,14 @@
           {
             "label": "PAYLOAD LOADS",
             "value": "up to 10 g"
+          },
+          {
+            "label": "LENGTH",
+            "value": "2.97 m"
+          },
+          {
+            "label": "DIAMETER",
+            "value": "150 mm"
           }
         ],
         "sections": [
@@ -754,7 +775,7 @@
               "src800": "/img/photos/motor-assembly-table-800.webp"
             },
             "zone": [
-              0.62,
+              0.605,
               1
             ]
           },
@@ -773,8 +794,8 @@
               "src800": "/img/photos/recovery-3d-printed-parts-800.webp"
             },
             "zone": [
-              0.2,
-              0.45
+              0.155,
+              0.425
             ]
           },
           {
@@ -791,8 +812,8 @@
               "alt": ""
             },
             "zone": [
-              0.45,
-              0.6
+              0.43,
+              0.58
             ]
           },
           {
@@ -802,11 +823,11 @@
               "The airframe design transitions to a hybrid structure: a combination of fiberglass, Kevlar-reinforced sections, and composite-integrated modules to improve structural strength, manufacturability, and mass efficiency while ensuring electromagnetic transparency for antenna transmission. Key upgrades include a redesigned monocoque assembly for easier component replacement and improved integration access, plus a more ergonomic ABS internal layout featuring dedicated removable hatches, internal aluminum skeletons for mounting electronics, and cleaner routing of cables and avionics."
             ],
             "image": {
-              "key": "rockets/atlas-render",
-              "alt": "Side CAD render of the Atlas rocket showing its internal modules",
-              "src": "/img/rockets/atlas-render.png",
-              "w": 1727,
-              "h": 280
+              "alt": "Side CAD render of the Atlas rocket with a see-through airframe showing its internal modules",
+              "src": "/img/renders/atlas-cutaway.webp",
+              "w": 2400,
+              "h": 305,
+              "profile": true
             },
             "zone": [
               0,
@@ -827,8 +848,8 @@
               "h": 758
             },
             "zone": [
-              0.05,
-              0.2
+              0.11,
+              0.155
             ]
           }
         ]

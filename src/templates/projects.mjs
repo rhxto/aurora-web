@@ -78,13 +78,14 @@ ${rows}
  * it is — unturned, on its own background — and the same render is the blueprint of the page.
  */
 function figure(project, section, i) {
-  if (section.image.src !== project.rocket.src) {
+  // `profile: true` marks another side render of the same rocket (e.g. a cutaway): same panel.
+  if (!section.image.profile && section.image.src !== project.rocket.src) {
     return frame(section.image, { sizes: '(min-width: 1100px) 32vw, 92vw' });
   }
   return `<figure class="frame frame--panel frame--profile" data-reveal data-no-zoom>
   <div class="frame__box">
     <div class="frame__media">
-      ${rocketImage({ ...project.rocket, alt: section.image.alt }, { point: 'right' })}
+      ${rocketImage({ ...project.rocket, ...section.image }, { point: 'right' })}
     </div>
   </div>
 </figure>`;

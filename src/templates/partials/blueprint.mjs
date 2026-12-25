@@ -27,7 +27,6 @@ import { esc, url, pad2, sentence, corners } from '../lib.mjs';
  * through this before they are laid over the picture. Images not listed fill their frame.
  */
 const MARGIN = {
-  '/img/rockets/atlas-render.png': { nose: 0.0162, tail: 0.0185 },
 };
 
 /** Heading of the nose in degrees, clockwise from "pointing right". */
