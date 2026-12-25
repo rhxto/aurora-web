@@ -868,16 +868,16 @@
           "alt": "FRED mission patch: a rocket crossed by a circuit board, Flight Research Experimental Device, Aurora Rocketry 2026"
         },
         "rocket": {
-          "src": "/img/rockets/fred-render.png",
-          "w": 501,
-          "h": 149,
-          "alt": "Side render of the FRED rocket",
+          "src": "/img/rockets/fred-v2.webp",
+          "w": 2000,
+          "h": 599,
+          "alt": "Side CAD render of the FRED rocket",
           "orientation": "horizontal",
           "nose": "left"
         },
         "overview": [
           "FRED — Flight Research Experimental Device — is a small-scale rocket the team uses for its internal tests. It carries no dedicated payload: each flight is a chance to try out subsystems designed and built in-house, from the solid rocket motor developed by the Propulsion Department to the avionics and the parachute.",
-          "Standing 80 cm tall, FRED was designed and built entirely in Forlì. It is not a one-flight rocket: the team launches it repeatedly, and on its most recent flight, in October 2026, it reached an apogee of 160 m before being recovered under its parachute."
+          "Standing 91 cm tall, FRED was designed and built entirely in Forlì. It is not a one-flight rocket: the team launches it repeatedly, and on its most recent flight, in October 2026, it reached an apogee of 160 m before being recovered under its parachute."
         ],
         "specs": [
           {
@@ -895,6 +895,14 @@
           {
             "label": "APOGEE",
             "value": "160 m"
+          },
+          {
+            "label": "LENGTH",
+            "value": "0.91 m"
+          },
+          {
+            "label": "DIAMETER",
+            "value": "85 mm"
           }
         ],
         "sections": [
@@ -913,7 +921,7 @@
               "alt": ""
             },
             "zone": [
-              0.7,
+              0.73,
               1
             ]
           },
@@ -931,8 +939,8 @@
               "src800": "/img/photos/fred-descent-800.webp"
             },
             "zone": [
-              0.17,
-              0.5
+              0.15,
+              0.47
             ]
           },
           {
@@ -950,8 +958,8 @@
               "src800": "/img/photos/fred-ebay-showcase-800.webp"
             },
             "zone": [
-              0.5,
-              0.7
+              0.47,
+              0.73
             ]
           }
         ]
