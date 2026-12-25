@@ -841,10 +841,10 @@
         "cta": "DISCOVER FRED",
         "href": "/projects/fred/",
         "patch": {
-          "src": "/img/rockets/fred-angle.png",
-          "w": 511,
-          "h": 348,
-          "alt": "FRED rocket render"
+          "src": "/img/patches/fred.svg",
+          "w": 670,
+          "h": 582,
+          "alt": "FRED mission patch: a rocket crossed by a circuit board, Flight Research Experimental Device, Aurora Rocketry 2026"
         },
         "rocket": {
           "src": "/img/rockets/fred-render.png",
